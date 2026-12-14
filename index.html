@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architecte IA · Bloc 2</title>
+<meta name="claude:search" content="Cours et sujet de projet pour le Bloc 2 de la certification Architecte en Intelligence Artificielle : concevoir et déployer l'infrastructure de données et de calcul pour l'IA. Dix séances (dimensionnement, architecture, hébergement, Terraform, CI, stockage et Kubernetes, résilience, sécurité, FinOps et GreenOps, documentation), entreprise fictive Calcéa, hébergeur français qui lance une offre d'IA managée sur ses GPU, grille d'évaluation interactive à 27 indicateurs, calculateur de dimensionnement, mode projection, quiz et export PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f8fc;--bg2:#ffffff;--bg3:#dde3ee;--ink:#152046;--mut:#55607f;--a:#13858a;--b:#3b4fd8;--y:#c99a00;--r:#d23a1f;--c:var(--a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+svg .fl{animation:fl 4s ease-in-out infinite}svg .pu{animation:pu 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}svg .gr{animation:gr 2.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}svg .da{stroke-dasharray:6 8;animation:da 1.6s linear infinite}svg .bl{animation:bl 1.4s steps(2) infinite}svg .sp{animation:sp 14s linear infinite;transform-box:view-box;transform-origin:160px 110px}svg .nd{animation:nd 3s ease-in-out infinite alternate;transform-box:view-box;transform-origin:160px 150px}
+@keyframes fl{50%{transform:translateY(-8px)}}@keyframes pu{50%{transform:scale(1.12);opacity:.7}}@keyframes gr{from{transform:scaleY(.35)}to{transform:scaleY(1)}}@keyframes da{to{stroke-dashoffset:-28}}@keyframes bl{50%{opacity:.2}}@keyframes sp{to{transform:rotate(360deg)}}@keyframes nd{from{transform:rotate(-55deg)}to{transform:rotate(55deg)}}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);background:rgba(255,255,255,.95);border-bottom:1px solid var(--bg3);min-height:60px}
+#top a.logo{font:800 19px "Red Hat Display",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+#top .dot{width:14px;height:14px;border-radius:50%;background:var(--a);box-shadow:20px 0 0 var(--y),40px 0 0 var(--r);margin-right:40px}
+#crumb{color:var(--mut);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#crumb a{color:var(--ink)}
+#top nav.lk{margin-left:auto;flex:none;display:flex;gap:8px}#top nav.lk a{font-weight:700;text-decoration:none;border:1px solid var(--bg3);border-radius:10px;padding:8px 12px;display:inline-block;font-size:15px}
+@media(max-width:700px){#top nav.lk a.hm{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px)}
+.hero p{color:var(--mut);font-size:17px;max-width:36em}
+.hero .kick{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;margin-bottom:14px}
+.hero svg{width:100%;max-width:340px;height:auto;display:block;justify-self:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:260px}}
+.cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--bg3);border-radius:18px;padding:16px;text-decoration:none;transition:transform .2s,border-color .2s;box-shadow:0 1px 3px rgba(21,32,70,.08)}
+.card:hover{transform:translateY(-3px);border-color:var(--c)}
+.card .sw{width:58px;height:58px;border-radius:16px;background:var(--c);display:grid;place-items:center;color:#fff;font:800 15px "Red Hat Display",sans-serif;text-align:center;line-height:1.05}
+.card h3{font-size:19px}
+.card small{color:var(--mut);display:block;font-size:14px;line-height:1.35;margin-top:3px}
+.legend{color:var(--mut);font-size:14px;margin-top:22px}
+h2.sec{font-size:clamp(26px,3.4vw,36px);margin-top:48px;scroll-margin-top:80px}
+p.secp{color:var(--mut);margin:8px 0 0;max-width:52em}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.steps4 div{background:var(--bg2);border:1px solid var(--bg3);border-radius:16px;padding:16px}.steps4 b{display:block;font:800 19px "Red Hat Display",sans-serif;margin-bottom:6px;color:var(--a)}.steps4 p{margin:0;color:var(--mut);font-size:15px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
+.mcard{background:var(--bg2);border:1px solid var(--bg3);border-radius:18px;padding:0 0 16px;text-decoration:none;display:block;overflow:hidden;transition:transform .2s,border-color .2s;box-shadow:0 1px 3px rgba(21,32,70,.08)}
+a.mcard:hover{transform:translateY(-3px);border-color:var(--c)}
+.mcard .pic{height:96px;background:#eef2fa;margin-bottom:12px}.mcard .pic svg{width:100%;height:96px;display:block}
+.mcard b,.mcard h3,.mcard p{margin-inline:16px;display:block}.mcard b{color:var(--c);font-size:14px}.mcard h3{font-size:19px;margin-top:4px}.mcard p{color:var(--mut);font-size:14px;margin-top:6px;margin-bottom:0;line-height:1.4}.mcard .cn{color:var(--ink);font-weight:500}
+.chead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.chead h1{font-size:clamp(32px,4.6vw,48px)}
+.chead .tag{display:inline-block;background:var(--c);color:#fff;font-weight:700;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:14px}
+.chead p{color:var(--mut);max-width:40em}
+.chead .q{font:700 clamp(19px,2vw,23px)/1.3 "Red Hat Display",sans-serif;color:var(--ink)}
+.chead svg{width:100%;max-width:260px;height:auto;justify-self:end}
+@media(max-width:760px){.chead{grid-template-columns:minmax(0,1fr)}.chead svg{max-width:180px;justify-self:start}}
+.prl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.prl a,.prl button{border:1px solid var(--bg3);background:var(--bg2);border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:700;font-size:14px}
+.prl a.go{background:var(--c);border-color:var(--c);color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.toc a{font-size:14px;border-radius:999px;padding:6px 12px;background:var(--bg2);text-decoration:none;border:1px solid var(--bg3)}
+.txt{max-width:48em;font-size:17px}.txt p{margin:0 0 14px}.lvh{font-size:20px;color:var(--c);margin:22px 0 10px}
+.tbl{border-collapse:collapse;width:100%;font-size:clamp(14px,1.4vw,16px);background:var(--bg2);border-radius:14px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--bg3);vertical-align:top}
+.tbl th{background:var(--bg3);font-family:"Red Hat Display",sans-serif}
+.tbl td:first-child{font-weight:700;color:var(--c)}
+.scroll{overflow-x:auto;margin-top:14px;border-radius:14px}
+.case{background:var(--bg2);border:1px solid var(--bg3);border-radius:18px;padding:18px 20px;max-width:48em;margin-top:14px}
+.case>b{color:var(--c);font-size:16px}.case p{margin:8px 0 10px;font-size:16px}
+.case .les{background:var(--bg3);border-radius:10px;padding:8px 12px;font-weight:500}
+.case a{color:var(--c);font-weight:700}
+.plan{display:flex;gap:4px;margin-top:18px;height:50px;max-width:900px}
+.plan div{background:var(--bg3);border-radius:8px;display:grid;place-items:center;font-size:13px;padding:0 4px;text-align:center;line-height:1.15;overflow:hidden}
+.plan div.j{background:var(--c);color:#fff;font-weight:700}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.cert{background:var(--bg2);border:2px solid var(--c);border-radius:18px;padding:16px 18px}.cert>b{color:var(--c);font-size:14px}.cert h4{font-size:19px;margin:4px 0 8px}.cert p{margin:0 0 6px;font-size:15px}.cert a{color:var(--c);font-weight:700}.cert .warn{color:#8a6a00}
+.cert.bonus{border-style:dashed}
+.ret{list-style:none;padding:0;display:grid;gap:10px;max-width:48em}.ret li{background:var(--c);color:#fff;border-radius:12px;padding:12px 16px;font-weight:700}
+.proj1{max-width:48em;border-left:4px solid var(--c);padding:6px 14px;margin-top:16px;background:var(--bg2);border-radius:0 12px 12px 0}
+.quiz{display:grid;gap:14px;max-width:48em}.qq{background:var(--bg2);border-radius:16px;padding:14px 16px;border:1px solid var(--bg3)}.qq p{margin:0 0 10px}
+.opts{display:grid;gap:8px}.opts button{text-align:left;min-height:44px;border-radius:10px;border:1px solid var(--bg3);background:var(--bg3);padding:8px 12px}
+.opts button.ok{background:#1f7a4d;border-color:#1f7a4d;color:#fff}.opts button.ko{background:var(--r);border-color:var(--r);color:#fff}.fb{margin:10px 0 0!important;color:var(--mut)}
+.code{position:relative;margin-top:14px;max-width:900px}
+.code pre{background:#0f1733;border-radius:14px;padding:16px;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:60dvh;overflow:auto;margin:0;color:#e4e9ff}
+.code button{position:absolute;top:10px;right:10px;min-height:36px;border-radius:10px;border:0;background:var(--c);color:#fff;font-weight:700;padding:6px 12px}
+.code figcaption{color:var(--mut);font-size:14px;margin:6px 0 0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.box{background:var(--bg2);border:1px solid var(--bg3);border-radius:18px;padding:16px 18px}.box h3{font-size:19px;margin-bottom:8px}.box p{margin:0 0 8px;font-size:16px}.box ul{margin:6px 0 0;padding-left:20px}.box li{margin:4px 0}
+.box.hot{border:2px solid var(--c)}
+.uc{border-top:5px solid var(--c)}
+.tl{display:grid;gap:10px;margin-top:18px;max-width:900px}
+.te{display:grid;grid-template-columns:120px 18px minmax(0,1fr);gap:14px;align-items:start}
+.te .dt{font:800 16px "Red Hat Display",sans-serif;color:var(--c);text-align:right;padding-top:12px}
+.te i{width:18px;height:18px;border-radius:50%;background:var(--c);margin-top:14px;box-shadow:0 0 0 5px var(--bg3)}
+.te>div{background:var(--bg2);border:1px solid var(--bg3);border-radius:14px;padding:12px 16px}.te b{font:800 18px "Red Hat Display",sans-serif}.te p{margin:4px 0;font-size:15px}.te small{color:var(--c);font-weight:700;font-size:14px}
+@media(max-width:600px){.te{grid-template-columns:minmax(0,1fr)}.te i{display:none}.te .dt{text-align:left;padding:0}}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--bg3);color:var(--ink);white-space:nowrap}
+/* grille */
+.crit{background:var(--bg2);border:1px solid var(--bg3);border-radius:18px;padding:16px 18px;margin-top:16px;border-left:6px solid var(--c)}
+.crit h3{font-size:21px}.crit .cq{color:var(--mut);margin:6px 0 4px}
+.crit .avg{float:right;font:800 20px "Red Hat Display",sans-serif;color:var(--c)}
+.ind{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) auto;gap:14px;padding:12px 0;border-top:1px solid var(--bg3);align-items:start}
+.ind:first-of-type{border-top:0}
+.ind b{display:block}.ind .iq{font-size:15px;color:var(--mut);margin:2px 0 0}.ind .pv{font-size:15px}.ind .pv span{color:var(--mut);font-size:13px;display:block;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.sc{display:flex;gap:4px}.sc button{width:40px;height:40px;border-radius:10px;border:1px solid var(--bg3);background:var(--bg);font-weight:800}
+.sc button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+@media(max-width:820px){.ind{grid-template-columns:minmax(0,1fr)}}
+.gsum{position:sticky;top:60px;z-index:5;background:rgba(246,248,252,.96);padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid var(--bg3)}
+.gsum input{min-height:44px;border:1px solid var(--bg3);border-radius:10px;padding:8px 12px;font:16px "Red Hat Text",sans-serif;flex:1 1 220px}
+.gsum .tot{font:800 22px "Red Hat Display",sans-serif}
+.gsum button{min-height:44px;border-radius:10px;border:1px solid var(--bg3);background:var(--bg2);padding:8px 14px;font-weight:700}
+.gbars{display:grid;gap:6px;margin-top:14px;max-width:900px}.gbars p{display:grid;grid-template-columns:minmax(0,260px) 1fr 52px;gap:10px;align-items:center;margin:0;font-size:14px}.gbars i{display:block;height:14px;border-radius:7px;background:var(--bg3);overflow:hidden}.gbars i s{display:block;height:100%;background:var(--c);text-decoration:none}
+/* calculateur */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.cgrid fieldset{background:var(--bg2);border:1px solid var(--bg3);border-radius:14px;padding:10px 14px 14px;margin:0}
+.cgrid legend{font-weight:800;padding:0 6px;font-family:"Red Hat Display",sans-serif}
+.cf{display:grid;gap:4px;margin-top:10px;font-size:15px}.cf small{color:var(--mut);font-size:13px}
+.ci{display:flex;align-items:center;gap:8px}.ci em{font-style:normal;color:var(--mut);font-size:14px;white-space:nowrap}
+.cf input,.cf select{width:100%;min-height:44px;font:16px "Red Hat Text",sans-serif;border:1px solid var(--bg3);border-radius:10px;padding:8px;background:#fff;color:var(--ink)}
+.ckpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 16px}
+.ckpi>div{background:var(--bg2);border:1px solid var(--bg3);border-radius:14px;padding:12px 14px}.ckpi span{display:block;font-size:13px;color:var(--mut)}.ckpi b{font-size:22px;font-family:"Red Hat Display",sans-serif}
+.formula{background:var(--bg2);border:1px solid var(--bg3);border-radius:12px;padding:12px 16px;font-weight:600;max-width:48em}
+/* diaporama */
+#v-deck{display:flex;flex-direction:column;height:calc(100dvh - 60px)}
+#v-deck[hidden]{display:none}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(18px,3.5vw,48px) max(5vw,16px);display:grid}
+.slide>.in{max-width:1180px;width:100%;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center}
+.slide.one>.in{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.slide>.in{grid-template-columns:minmax(0,1fr)}}
+.slide h2{font-size:clamp(30px,4.4vw,50px)}
+.slide .k{color:var(--c);font-weight:700;font-size:17px;margin-bottom:10px;display:block}
+.slide p.lead{font-size:clamp(18px,2vw,22px);margin:16px 0 0}
+.slide p.sub{color:var(--mut);font-size:16px}
+.slide svg.art{width:100%;max-width:420px;max-height:42dvh;height:auto;justify-self:center;margin:auto}
+.pts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;counter-reset:p}
+.pts li{background:var(--bg2);border:1px solid var(--bg3);border-radius:14px;padding:14px 16px 14px 52px;position:relative;font-size:clamp(16px,1.6vw,19px)}
+.pts li::before{content:counter(p);counter-increment:p;position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font:800 14px/26px "Red Hat Display",sans-serif;text-align:center}
+.slide.on .pts li,.slide.on .anim{animation:in .55s both;animation-delay:calc(var(--i,0)*.14s)}
+.quote{background:var(--bg2);border-radius:20px;padding:clamp(20px,3vw,36px);font:700 clamp(22px,2.8vw,32px)/1.25 "Red Hat Display",sans-serif;border:2px solid var(--c)}
+.nav{display:flex;align-items:center;gap:10px;padding:10px max(5vw,16px);border-top:1px solid var(--bg3);background:var(--bg)}
+.nav button{min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--bg3);background:var(--bg3);padding:8px 16px;font-weight:700}
+.nav .bar{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.nav .bar i{display:block;height:100%;width:0;background:var(--c);transition:width .3s}
+.nav span{color:var(--mut);font-size:14px;white-space:nowrap}
+/* impression */
+body.pr{--bg:#fff;--bg2:#f2f4f9;--c:#1a3fb0;background:#fff}
+body.pr *{animation:none!important;transition:none!important}
+.pdoc{font-size:14.5px;line-height:1.5;color:#111}.pdoc h1{font-size:32px}.pdoc .psub{color:#444;margin:6px 0 16px}
+.pse{border-top:2px solid #1a3fb0;padding-top:12px;margin-top:22px}
+.pse h2{font-size:22px;margin-bottom:8px;break-after:avoid}.pse h4{margin:12px 0 4px;color:#1a3fb0;break-after:avoid}
+.pdoc pre{background:#f6f8fc;border:1px solid #dde3ee;border-radius:8px;padding:10px;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;color:#111}
+.pdoc .tbl{font-size:12.5px}.pdoc .tbl td:first-child{color:#1a3fb0}
+.pdoc li,.pdoc tr{break-inside:avoid}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #dde3ee}
+.pbar button{min-height:44px;border-radius:12px;border:0;background:#1a3fb0;color:#fff;font-weight:700;padding:8px 18px}.pbar button:disabled{opacity:.6}
+.pbar a{font-weight:700;color:#1a3fb0}.pbar p{flex-basis:100%;margin:0;color:#444;font-size:15px}
+@media print{#top,.nav,.pbar{display:none}body{background:#fff}.band{padding:0}}
+</style>
+</head>
+<body>
+<header id="top"><a class="logo" href="#accueil" aria-label="Accueil du cours"><span class="dot" aria-hidden="true"></span>Architecte IA</a><nav id="crumb" aria-label="Fil d'Ariane"></nav><nav class="lk" aria-label="Raccourcis"><a class="hm" href="#projet">Projet</a><a class="hm" href="#plan">Plan</a><a href="#grille">Grille</a></nav></header>
+<main id="app">
+<section id="v-home" class="band" hidden></section>
+<section id="v-page" class="band" hidden></section>
+<section id="v-deck" hidden aria-label="Mode projection">
+ <div class="deck" id="deck"></div>
+ <div class="nav"><button id="prev" aria-label="Diapositive précédente">←</button><div class="bar" aria-hidden="true"><i id="prog"></i></div><span id="cnt" aria-live="polite"></span><button id="fs">Plein écran</button><button id="next" aria-label="Diapositive suivante">→</button></div>
+</section>
+</main>
+<script>
+{
+/* ================= ILLUSTRATIONS ================= */
+const C={a:'#4fc1c6',y:'#f7e463',r:'#e8452c',b:'#6f83ff',w:'#eef2ff',n:'#3a4f9e',d:'#0b1433',o:'#1b2550'};
+const ground=(w=200)=>`<ellipse cx="160" cy="204" rx="${w/2}" ry="9" fill="#000" opacity=".22"/>`;
+const ART={
+gauge:c=>`${ground(200)}<path d="M60 160a100 100 0 0 1 200 0" fill="none" stroke="${C.n}" stroke-width="22" stroke-linecap="round"/><path d="M60 160a100 100 0 0 1 120-98" fill="none" stroke="${c}" stroke-width="22" stroke-linecap="round"/><path d="M226 92a100 100 0 0 1 34 68" fill="none" stroke="${C.r}" stroke-width="22" stroke-linecap="round"/><g class="nd"><path d="M160 150L160 78" stroke="${C.d}" stroke-width="8" stroke-linecap="round"/></g><circle cx="160" cy="150" r="14" fill="${C.y}"/><text x="160" y="196" text-anchor="middle" font-size="16" font-weight="800" fill="${C.o}">GPU · RAM · Go</text>`,
+net:c=>`${ground(240)}<g class="sp" opacity=".9"><path d="M160 30L250 80L240 170L160 196L80 170L70 80Z" fill="none" stroke="${C.n}" stroke-width="3"/>${[[160,30],[250,80],[240,170],[160,196],[80,170],[70,80]].map(([x,y],i)=>`<rect x="${x-13}" y="${y-11}" width="26" height="22" rx="5" fill="${[c,C.y,C.r,'#4a5fe0',c,C.y][i]}"/><path class="da" d="M160 110L${x} ${y}" stroke="${C.o}" stroke-width="2" opacity=".5"/>`).join('')}</g><rect class="pu" x="130" y="88" width="60" height="44" rx="10" fill="${c}"/><text x="160" y="116" text-anchor="middle" font-size="15" font-weight="800" fill="${C.d}">API</text>`,
+cloud:c=>`${ground(230)}<g class="fl"><path d="M84 120a40 40 0 0 1 30-66 56 56 0 0 1 104 10 38 38 0 0 1 18 74H96a32 32 0 0 1-12-18z" fill="${c}"/></g><rect x="70" y="150" width="70" height="48" rx="6" fill="${C.n}"/><path d="M80 164h50M80 178h50" stroke="${C.w}" stroke-width="4" opacity=".7"/><circle cx="130" cy="190" r="3" fill="${C.y}" class="bl"/><rect x="180" y="150" width="70" height="48" rx="6" fill="${C.n}"/><path d="M190 164h50M190 178h50" stroke="${C.w}" stroke-width="4" opacity=".7"/><path class="da" d="M105 150v-20M215 150v-20" stroke="${C.o}" stroke-width="3"/><text x="160" y="104" text-anchor="middle" font-size="14" font-weight="800" fill="${C.d}">cloud · hybride</text>`,
+code:c=>`${ground(220)}<rect x="56" y="34" width="208" height="160" rx="12" fill="${C.d}"/><rect x="56" y="34" width="208" height="26" rx="12" fill="${C.n}"/><circle cx="74" cy="47" r="5" fill="${C.r}"/><circle cx="92" cy="47" r="5" fill="${C.y}"/><circle cx="110" cy="47" r="5" fill="${c}"/><g font-family="monospace" font-size="13" font-weight="700"><text x="74" y="86" fill="${c}">module "lab" {</text><text x="90" y="108" fill="${C.w}">source = "./ia"</text><text x="90" y="130" fill="${C.y}">gpu    = 1</text><text x="74" y="152" fill="${c}">}</text><text x="74" y="178" fill="${C.w}">$ terraform plan</text></g><rect class="bl" x="200" y="166" width="10" height="16" fill="${C.w}"/>`,
+flow:c=>`${ground(250)}${[36,126,216].map((x,i)=>`<rect x="${x}" y="88" width="68" height="48" rx="10" fill="${[c,C.y,'#1f7a4d'][i]}" stroke="${C.o}" stroke-width="2"/>`).join('')}<text x="70" y="117" text-anchor="middle" font-size="13" font-weight="800" fill="${C.d}">commit</text><text x="160" y="117" text-anchor="middle" font-size="13" font-weight="800" fill="${C.d}">tests</text><text x="250" y="117" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">prod</text><path d="M104 112h22M194 112h22" stroke="${C.o}" stroke-width="3"/><circle class="pu" cx="160" cy="62" r="14" fill="${C.r}"/><path d="M153 62l5 5 9-10" stroke="#fff" stroke-width="3" fill="none"/><path class="da" d="M70 136v40h180v-40" fill="none" stroke="${c}" stroke-width="3"/>`,
+stock:c=>`${ground(230)}${[0,1,2].map(i=>`<g><ellipse cx="110" cy="${70+i*44}" rx="54" ry="14" fill="${i==0?c:C.n}"/><path d="M56 ${70+i*44}v30a54 14 0 0 0 108 0v-30" fill="${C.n}" stroke="${C.o}" stroke-width="2"/></g>`).join('')}<g class="fl">${[0,1,2,3].map(i=>`<circle cx="${214+(i%2)*36}" cy="${82+Math.floor(i/2)*36}" r="12" fill="${[C.y,c,C.r,'#4a5fe0'][i]}"/>`).join('')}<path d="M214 82L250 82L214 118L250 118Z" fill="none" stroke="${C.o}" stroke-width="2" opacity=".6"/></g><text x="232" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="${C.o}">vecteurs</text>`,
+pulse:c=>`${ground(240)}<rect x="40" y="50" width="240" height="130" rx="14" fill="${C.d}"/><path class="da" d="M54 120h50l14-40 20 80 18-60 12 20h98" fill="none" stroke="${c}" stroke-width="4"/><circle class="pu" cx="266" cy="120" r="8" fill="${C.r}"/><rect x="54" y="150" width="60" height="16" rx="4" fill="${C.r}" opacity=".9"/><rect x="122" y="150" width="60" height="16" rx="4" fill="${c}"/><rect x="190" y="150" width="60" height="16" rx="4" fill="${c}"/><text x="84" y="162" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">zone A</text><text x="152" y="162" text-anchor="middle" font-size="10" font-weight="800" fill="${C.d}">zone B</text><text x="220" y="162" text-anchor="middle" font-size="10" font-weight="800" fill="${C.d}">zone C</text>`,
+lock:c=>`${ground(160)}<circle class="pu" cx="160" cy="116" r="88" fill="none" stroke="${c}" stroke-width="2" opacity=".5"/><path d="M122 96V74a38 38 0 0 1 76 0v22" fill="none" stroke="${C.n}" stroke-width="14"/><rect x="104" y="94" width="112" height="96" rx="14" fill="${c}"/><circle cx="160" cy="134" r="12" fill="${C.d}"/><rect x="155" y="138" width="10" height="28" rx="4" fill="${C.d}"/>`,
+leaf:c=>`${ground(220)}<path d="M80 180C70 100 140 40 250 40c0 110-60 160-150 150" fill="${c}"/><path d="M90 180C140 130 180 100 230 64" stroke="${C.d}" stroke-width="4" fill="none" opacity=".5"/>${[0,1,2].map(i=>`<rect class="gr" style="animation-delay:${i*.3}s" x="${200+i*22}" y="${150-i*18}" width="16" height="${50+i*18}" rx="3" fill="${[C.y,C.r,C.n][i]}"/>`).join('')}<text x="132" y="146" font-size="22" font-weight="800" fill="${C.d}">€ · kWh</text>`,
+doc:c=>`${ground(200)}<rect x="96" y="28" width="132" height="170" rx="10" fill="${C.w}" stroke="${C.n}" stroke-width="2"/><path d="M114 58h96" stroke="${c}" stroke-width="10" stroke-linecap="round"/><path d="M114 84h96M114 104h80M114 124h96M114 144h60" stroke="${C.n}" stroke-width="6" stroke-linecap="round" opacity=".7"/><g class="fl"><circle cx="236" cy="156" r="26" fill="${C.y}"/><path d="M224 156l9 9 16-18" stroke="${C.d}" stroke-width="5" fill="none" stroke-linecap="round"/></g><circle cx="80" cy="70" r="16" fill="${c}"/><path d="M62 112a18 18 0 0 1 36 0z" fill="${c}"/>`,
+chip:c=>`${ground(200)}<rect x="100" y="60" width="120" height="120" rx="14" fill="${c}"/><rect x="124" y="84" width="72" height="72" rx="8" fill="${C.d}"/><text x="160" y="127" text-anchor="middle" font-size="20" font-weight="800" fill="${c}">GPU</text>${[0,1,2,3].map(i=>`<path class="da" d="M${118+i*28} 60V28M${118+i*28} 180v22M100 ${78+i*28}H66M220 ${78+i*28}h34" stroke="${[C.y,C.r,C.w,C.y][i]}" stroke-width="3"/>`).join('')}`,
+target:c=>`${ground(180)}${[80,60,40,20].map((r,i)=>`<circle cx="150" cy="112" r="${r}" fill="${i%2?C.w:c}"/>`).join('')}<circle cx="150" cy="112" r="8" fill="${C.r}"/><g class="fl"><path d="M156 106L272 30" stroke="${C.y}" stroke-width="6" stroke-linecap="round"/><path d="M262 22l22 2-8 18z" fill="${C.y}"/></g>`,
+alert:c=>`${ground(200)}<path d="M160 30l98 164H62z" fill="${C.r}"/><path d="M160 30l98 164h-98z" fill="#000" opacity=".15"/><rect x="150" y="80" width="20" height="62" rx="8" fill="${C.w}" class="bl"/><circle cx="160" cy="166" r="11" fill="${C.w}"/>`
+};
+const art=(k,c,cls='art')=>`<svg class="${cls}" viewBox="0 0 320 220" role="img" aria-hidden="true" focusable="false">${(ART[k]||ART.chip)(c)}</svg>`;
+
+/* ================= DONNÉES ================= */
+const COLS=['#13858a','#3b4fd8','#c99a00','#d23a1f','#8a4fd6','#2f86c9','#d9760f','#1f7a4d','#b03a7a','#4a5a7a'];
+
+const ENT={nom:'Calcéa',rows:[
+['Activité','Hébergeur français (entreprise fictive) : location de serveurs et de baies dans son datacenter près de Lyon'],
+['Taille','140 salariés, 600 clients : PME, collectivités, établissements de santé'],
+['Datacenter (donné, pas à concevoir)','2 MW de puissance informatique disponible, PUE mesuré de 1,35, deux salles indépendantes, double arrivée électrique et réseau ; un site de secours à 300 km, de capacité réduite'],
+['Parc GPU','64 GPU de 80 Go récemment achetés (8 serveurs de 8 GPU), réseau à 100 Gbit/s entre les serveurs GPU'],
+['Projet','Lancer dans 6 mois « Calcéa IA » : une offre d’IA managée, hébergée en France, louée à l’usage'],
+['Équipe','6 ingénieurs système, 2 DevOps, 1 ingénieur ML, un RSSI'],
+['Clients exigeants','Collectivités et établissements de santé : hébergement en France, isolation stricte entre clients, traçabilité'],
+['Budget','Les GPU sont déjà achetés ; 12 000 € HT par mois pour le logiciel et les services tiers ; rentabilité visée à partir de 60 % d’occupation des GPU']]};
+
+const UC=[
+{t:'Service 1 · API de modèles de langage souveraine',k:'Inférence multi-clients',pts:['Un catalogue de 3 modèles ouverts (petit, moyen, grand), appelés par API avec une clé par client.','40 clients au lancement, 200 visés à 18 mois ; jusqu’à 300 requêtes par minute au pic (9 h – 12 h).','Premier mot de la réponse en moins de 1 seconde pour 95 % des requêtes.','Aucun client ne voit les données ni les requêtes d’un autre ; consommation mesurée et facturée par client.']},
+{t:'Service 2 · Fine-tuning à la demande',k:'Entraînement planifié sur GPU partagés',pts:['Le client dépose son jeu de données dans son espace privé et lance une adaptation (LoRA) d’un modèle du catalogue.','Des travaux de 1 à 12 heures, placés dans une file d’attente avec priorités.','Points de reprise réguliers : une panne ne fait pas repartir un travail de zéro.','Le modèle adapté est livré dans l’espace du client, puis servi par l’API ; facturation à l’heure de GPU.']}];
+
+const NFR=[['Disponibilité','API : 99,9 % par mois. Fine-tuning : sans garantie de délai, mais aucun travail perdu.'],['Continuité','API : RTO 1 h, RPO 15 min pour la configuration et les données des clients, avec bascule partielle vers le site de secours. Fine-tuning : reprise au dernier point de reprise.'],['Souveraineté','Toutes les données des clients restent dans les datacenters de Calcéa en France ; tout service tiers éventuel est justifié dans un ADR.'],['Isolation','Isolation réseau, stockage et calcul entre clients, démontrée par un test.'],['Industrialisation','Toute la plateforme est déployée par le code, depuis un dépôt versionné ; créer un nouveau client se fait par le code.'],['Sécurité','Moindre privilège, chiffrement au repos et en transit, secrets dans un coffre, journaux d’accès conservés.'],['Efficience','Occupation des GPU d’au moins 60 % ; coût et énergie par million de tokens mesurés ; puissance totale compatible avec les 2 MW du site.'],['Exploitation','Documentation reprenable par une autre équipe, accessible (y compris aux personnes en situation de handicap) ; documentation d’API publique pour les clients.']];
+
+const JAL=[
+['J1','Cadrage et dimensionnement',4,1,'Note de dimensionnement : besoins, hypothèses chiffrées, calculs, marges.'],
+['J2','Architecture logique et physique',4,2,'Schéma logique, schéma physique, topologie calcul et stockage.'],
+['J3','Arbitrage d’hébergement',3,3,'Matrice d’arbitrage et au moins 3 ADR.'],
+['J4','Socle Infrastructure as Code',7,5,'Dépôt GitHub : modules, environnements, backend d’état, pipeline de validation.'],
+['J5','Stockage et exécution multi-clients',4,6,'Espaces clients, serveur de modèles et file des entraînements déployés par le code.'],
+['J6','Résilience, isolation et sécurité',4,8,'Plan de continuité, autoscaling testé, isolation entre clients démontrée, gestion des secrets.'],
+['J7','Coût de revient, énergie, supervision',2,9,'Coût d’une heure de GPU et d’un million de tokens, indicateurs GreenOps, tableau de bord.'],
+['J8','Documentation et soutenance',2,10,'Documentation d’exploitation, vidéo de l’infrastructure en production, support d’oral.']];
+
+const CASES={
+aws:{t:'AWS, région us-east-1, 19 et 20 octobre 2025',d:'Une situation de concurrence (race condition) dans l’automatisation qui gère les enregistrements DNS de DynamoDB a laissé un enregistrement vide pour le point d’accès régional. Les services qui dépendaient de DynamoDB ont été touchés en cascade ; l’incident a duré environ 15 heures de bout en bout.',l:'Une dépendance qui n’apparaît pas sur le schéma devient un point de défaillance unique.',u:'https://aws.amazon.com/message/101925/'},
+ovh:{t:'OVHcloud, Strasbourg, 10 mars 2021',d:'Un incendie détruit le datacenter SBG2 et endommage une partie de SBG1. Selon OVHcloud, 12 000 à 16 000 clients sont touchés ; une partie des sauvegardes, conservées sur le même site, est irrécupérable.',l:'Choisir un hébergeur ne remplace pas un plan de reprise : des sauvegardes sur un autre site, et testées.',u:'https://www.journaldunet.com/web-tech/cloud/1499203-six-choses-qu-ovh-ne-dit-pas-sur-l-incendie-de-ses-datacenters-a-strasbourg'},
+msft:{t:'Microsoft, recherche en IA, 2020 à 2023',d:'Pour partager des données d’entraînement open source, des chercheurs publient sur GitHub un lien de partage Azure (jeton SAS) mal configuré : il ouvre tout le compte de stockage, en contrôle total, soit 38 To de données privées dont des sauvegardes de postes, des clés et des mots de passe. Wiz le découvre en 2023.',l:'Une permission écrite dans un fichier versionné est une décision d’architecture : moindre privilège et durée de vie courte, dès le code.',u:'https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers'},
+crowd:{t:'CrowdStrike, 19 juillet 2024',d:'Une mise à jour de contenu de l’agent de sécurité Falcon, passée à travers un validateur défaillant, fait planter environ 8,5 millions d’appareils Windows dans le monde : aéroports, hôpitaux, banques.',l:'Valider automatiquement avant de déployer, puis déployer progressivement pour limiter le rayon d’impact.',u:'https://www.axios.com/2024/07/24/crowdstrike-global-outage-new-steps-internal-software-updates'},
+llama:{t:'Meta, entraînement de Llama 3, 2024',d:'Le plus grand modèle Llama 3 a été pré-entraîné sur 16 384 GPU H100. Sur une période de 54 jours, l’équipe a compté 466 interruptions, dont 419 imprévues, majoritairement d’origine matérielle, soit environ une panne toutes les 3 heures. Grâce à la reprise automatique, plus de 90 % du temps est resté utile.',l:'À grande échelle, la panne est normale : la résilience d’un entraînement repose sur des points de reprise et une reprise automatique.',u:'https://arxiv.org/abs/2407.21783'},
+deepseek:{t:'DeepSeek, janvier 2025',d:'Des chercheurs de Wiz trouvent en quelques minutes une base ClickHouse de DeepSeek ouverte sur Internet, sans authentification. Elle contient plus d’un million de lignes de journaux : historiques de conversations, clés d’API, détails internes.',l:'Un service de données ne s’expose jamais sans raison : segmentation réseau, authentification, et aucun secret dans les journaux.',u:'https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak'}};
+
+const CERT={
+az900:{n:'Azure Fundamentals (AZ-900) : parcours et évaluation d’entraînement',o:'Microsoft Learn',cost:'Parcours et évaluation d’entraînement gratuits ; examen de certification payant',t:'Quelques heures',p:'Capture du résultat de l’évaluation d’entraînement',u:'https://learn.microsoft.com/certifications/azure-fundamentals'},
+awsb:{n:'Un badge de connaissances AWS au choix',o:'AWS Skill Builder',cost:'Gratuit avec un compte Skill Builder',t:'Quelques heures selon le badge',p:'Badge numérique (Credly)',u:'https://aws.amazon.com/training/badges/'},
+cnil:{n:'L’atelier RGPD',o:'CNIL',cost:'Gratuit',t:'Par modules',p:'Attestation de suivi par module',u:'https://atelier-rgpd.cnil.fr'},
+tfdoc:{n:'Tutoriels Terraform « Get Started »',o:'HashiCorp Developer',cost:'Gratuit, sans certificat',t:'Quelques heures',p:'Capture du dépôt et des sorties de terraform apply',u:'https://developer.hashicorp.com/terraform/tutorials'},
+tfa:{n:'Terraform Associate (004)',o:'HashiCorp',cost:'Examen payant : 70,50 $ hors taxes, sans seconde tentative',t:'1 h, en anglais, surveillé en ligne',p:'Certification valable 2 ans',u:'https://developer.hashicorp.com/certifications/terraform-associate',bonus:1},
+lfs162:{n:'Introduction to DevOps and Site Reliability Engineering (LFS162)',o:'Linux Foundation',cost:'Gratuit',t:'Environ 12 h, en anglais',p:'Badge numérique (Credly)',u:'https://training.linuxfoundation.org/training/introduction-to-devops-and-site-reliability-engineering-lfs162/'},
+lfs169:{n:'Introduction to GitOps (LFS169)',o:'Linux Foundation',cost:'Gratuit (vérifier à l’inscription)',t:'Quelques heures, en anglais',p:'Badge numérique (Credly)',u:'https://www.credly.com/org/the-linux-foundation/badge/lfs169-introduction-to-gitops'},
+lfs158:{n:'Introduction to Kubernetes (LFS158)',o:'Linux Foundation',cost:'Gratuit',t:'Quelques jours, en anglais',p:'Badge après 70 % à l’examen final',u:'https://www.credly.com/org/the-linux-foundation/badge/lfs158-introduction-to-kubernetes'},
+gcp:{n:'Un skill badge d’infrastructure Google Cloud',o:'Google Cloud pour les étudiants',cost:'Gratuit : 200 crédits de labs sur demande, avec une adresse étudiante',t:'Laboratoires chronométrés',p:'Skill badge Google Cloud',u:'https://cloud.google.com/edu/students'},
+msnet:{n:'Applied Skills : sécuriser l’accès aux charges avec les réseaux Azure',o:'Microsoft Learn',cost:'Gratuit',t:'Évaluation pratique en laboratoire',p:'Attestation Microsoft Applied Skills',u:'https://learn.microsoft.com/credentials/applied-skills/configure-secure-workloads-use-azure-virtual-networking',w:'Certaines évaluations passent parfois en maintenance : vérifier la disponibilité.'},
+finops:{n:'Introduction to FinOps',o:'FinOps Foundation',cost:'Gratuit',t:'Quelques heures, en anglais',p:'Attestation de fin de cours',u:'https://learn.finops.org/introduction-to-finops'},
+gsf:{n:'Green Software Practitioner',o:'Green Software Foundation',cost:'Gratuit',t:'Environ 3 h, en anglais',p:'Badge numérique',u:'https://badges.greensoftware.foundation/credentials/green-software-practitioner'},
+msmon:{n:'Applied Skills : déployer et configurer Azure Monitor',o:'Microsoft Learn',cost:'Gratuit',t:'Évaluation pratique en laboratoire',p:'Attestation Microsoft Applied Skills',u:'https://learn.microsoft.com/credentials/applied-skills/deploy-and-configure-azure-monitor',w:'Certaines évaluations passent parfois en maintenance : vérifier la disponibilité.'}};
+
+const CODES={
+module:`# modules/espace-client/main.tf — un espace isolé par client, avec quotas et réseau fermé par défaut
+variable "nom" {
+  type = string
+}
+variable "cpu_max" {
+  type    = string
+  default = "16"
+}
+variable "memoire" {
+  type    = string
+  default = "64Gi"
+}
+variable "gpu_max" {
+  type    = number
+  default = 0
+}
+
+resource "kubernetes_namespace_v1" "ia" {
+  metadata {
+    name   = var.nom
+    labels = { "offre" = "calcea-ia", "gere-par" = "terraform" }
+  }
+}
+
+resource "kubernetes_resource_quota_v1" "quota" {
+  metadata {
+    name      = "quota-\${var.nom}"
+    namespace = kubernetes_namespace_v1.ia.metadata[0].name
+  }
+  spec {
+    hard = {
+      "requests.cpu"            = var.cpu_max
+      "requests.memory"         = var.memoire
+      "requests.nvidia.com/gpu" = var.gpu_max
+    }
+  }
+}
+
+# Tout est refusé par défaut ; on ouvrira flux par flux
+resource "kubernetes_network_policy_v1" "refus_par_defaut" {
+  metadata {
+    name      = "refus-par-defaut"
+    namespace = kubernetes_namespace_v1.ia.metadata[0].name
+  }
+  spec {
+    pod_selector {}
+    policy_types = ["Ingress", "Egress"]
+  }
+}`,
+env:`# envs/prod/clients.tf — un nouveau client = un bloc de code relu et versionné
+module "client_mairie_annecy" {
+  source  = "../../modules/espace-client"
+  nom     = "client-mairie-annecy"
+  cpu_max = "8"
+  memoire = "32Gi"
+  gpu_max = 1
+}
+
+module "client_clinique_rhone" {
+  source  = "../../modules/espace-client"
+  nom     = "client-clinique-rhone"
+  gpu_max = 4   # travaux de fine-tuning
+}`,
+ci:`# .github/workflows/infra.yml — rien n'arrive en production sans passer ces étapes
+name: infra
+on:
+  pull_request:
+    paths: ["infra/**"]
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Format
+        run: terraform fmt -check -recursive infra
+      - name: Validation
+        working-directory: infra/envs/dev
+        run: terraform init -backend=false && terraform validate
+      - uses: terraform-linters/setup-tflint@v4
+      - name: Linter
+        run: tflint --chdir=infra --recursive
+      - name: Scan de sécurité de la configuration
+        run: pip install checkov && checkov -d infra --quiet`,
+repo:`calcea-ia/
+├── README.md              # démarrer en 10 minutes, schéma, liens
+├── docs/
+│   ├── architecture/      # schémas logique, physique, topologies (+ textes alternatifs)
+│   ├── adr/               # une décision par fichier : 0001-hebergement.md…
+│   ├── runbooks/          # retirer un serveur GPU, restaurer un client…
+│   └── finops-greenops.md
+├── infra/
+│   ├── modules/           # reseau, stockage, cluster, espace-client, supervision
+│   └── envs/
+│       ├── dev/
+│       └── prod/
+├── app/                   # passerelle d'API, file d'entraînement, mesure de consommation
+└── .github/workflows/     # validation et déploiement`};
+
+const S=[
+{id:1,t:'Définir et dimensionner',comp:'C2.1',crit:1,ico:'gauge',q:'De quelle puissance de calcul, de quel stockage et de quel réseau le projet a-t-il besoin ?',
+ess:['On part des usages, pas des machines : qui utilise le système, combien de fois, avec quel délai de réponse acceptable, sur quel volume de données. Chaque chiffre de l’infrastructure se rattache à un de ces besoins.','Entraînement et inférence n’ont pas le même profil. L’entraînement est un calcul intensif, planifiable, souvent par lots. L’inférence est un service continu, sensible à la latence et aux pics de charge.','Pour un modèle de langage, la mémoire GPU est le premier facteur limitant : les poids du modèle (paramètres × octets par paramètre), plus la mémoire des conversations en cours (KV cache), plus une marge d’environ 20 %.','Le stockage se dimensionne en trois questions : quel volume (aujourd’hui et dans 3 ans), quelle typologie (objets, fichiers, blocs, base vectorielle) et quelle performance (débit, opérations par seconde, latence).'],
+adv:['Ordres de grandeur : en 16 bits, un paramètre occupe 2 octets ; en 8 bits, 1 octet ; en 4 bits, un demi-octet. Un modèle de 8 milliards de paramètres demande donc environ 16 Go en 16 bits et 8 Go en 8 bits, avant le KV cache.','Un entraînement complet avec l’optimiseur Adam en précision mixte demande environ 16 octets par paramètre, sans compter les activations. Les méthodes d’adaptation légère comme LoRA réduisent fortement ce besoin.','La latence se budgète de bout en bout : réseau du terminal, passerelle, recherche dans la base vectorielle, génération. Un objectif s’écrit en percentile (95 % des réponses en moins de 4 secondes), pas en moyenne.'],
+demo:'Démonstration en direct avec le calculateur : un modèle de 8 milliards de paramètres pour 40 conversations simultanées, puis la puissance électrique et l’énergie des 64 GPU de Calcéa.',
+atelier:'Par groupes, dimensionner l’offre Calcéa IA avec le calculateur : mémoire GPU de chaque modèle du catalogue, nombre de GPU pour tenir le pic, GPU restants pour le fine-tuning, puissance électrique du parc. Chaque groupe défend ses hypothèses en 3 minutes.',
+certs:['az900'],
+ret:['Chaque ressource se justifie par un usage chiffré.','Entraînement : intensif et planifiable. Inférence : continue et sensible à la latence.','Mémoire GPU = poids + KV cache + marge.','Un objectif de latence s’écrit en percentile, de bout en bout.'],
+quiz:[['Combien de mémoire occupent les poids d’un modèle de 8 milliards de paramètres en 16 bits ?',['Environ 8 Go','Environ 16 Go','Environ 64 Go'],1,'8 milliards × 2 octets = 16 Go, avant le KV cache et la marge.'],['Quel profil correspond à une API de modèle de langage ?',['Un calcul par lots, planifiable la nuit','Un service continu, sensible à la latence et aux pics','Un usage ponctuel une fois par mois'],1,'L’API répond en direct : il faut tenir les pics avec un délai court.'],['Pourquoi exprimer la latence en percentile (p95) ?',['Parce que la moyenne masque les réponses lentes','Parce que c’est plus simple à calculer','Parce que le RGPD l’impose'],0,'Les utilisateurs ressentent les cas lents, que la moyenne cache.'],['Qu’est-ce que le KV cache ?',['Une sauvegarde du modèle','La mémoire des tokens déjà traités pour chaque conversation en cours','Le cache du navigateur'],1,'Il grandit avec la longueur du contexte et le nombre de sessions simultanées.']]},
+{id:2,t:'Concevoir l’architecture logique et physique',comp:'C2.2',crit:2,ico:'net',q:'Quels composants, reliés comment, et où tournent-ils ?',
+ess:['Le schéma logique montre les composants et leurs échanges, sans parler de machines : portail et passerelle d’API, authentification, file des entraînements, registre de modèles, serveurs de modèles, stockage des données, mesure de consommation, supervision.','Le schéma physique montre où tout cela tourne : salles et sites, réseaux et sous-réseaux, serveurs CPU et GPU, stockage, liaison avec le site de secours.','Les topologies de calcul et de stockage disent comment les ressources sont réparties : nœuds GPU dédiés à l’inférence, pool de calcul temporaire pour l’entraînement, stockage objet partagé, base vectorielle répliquée.','Un bon schéma se lit en 30 secondes : une légende, des flux numérotés, des frontières de confiance visibles.'],
+adv:['Le modèle C4 aide à structurer : contexte (le système et ses utilisateurs), conteneurs (applications et bases), composants, puis code. Pour le jury, les deux premiers niveaux et le schéma physique suffisent souvent.','L’évolutivité se prévoit dès le schéma : composants sans état derrière un répartiteur de charge, stockage découplé du calcul, files de messages entre ingestion et traitement.','Chaque dépendance partagée est un point de défaillance possible : DNS, annuaire d’identités, registre d’images, plan de contrôle du fournisseur. On les rend visibles.'],
+cas:'aws',
+atelier:'En équipe, dessiner le schéma logique de Calcéa IA (portail client, passerelle d’API, file des entraînements, serveurs de modèles, stockage par client, mesure de consommation, supervision), puis le schéma physique dans les deux salles du datacenter. Chaque flux est numéroté ; les dépendances partagées sont entourées.',
+certs:['awsb'],
+ret:['Logique : quoi et quels échanges. Physique : où et comment.','Des flux numérotés, une légende, des frontières de confiance visibles.','Calcul découplé du stockage pour évoluer.','Les dépendances partagées apparaissent sur le schéma.'],
+quiz:[['Que montre un schéma logique ?',['Les adresses IP des serveurs','Les composants et leurs échanges','Le prix de chaque machine'],1,'Les machines et réseaux relèvent du schéma physique.'],['Pourquoi découpler le calcul du stockage ?',['Pour faire évoluer chacun indépendamment','Pour avoir moins de schémas','Ce n’est pas recommandé'],0,'On ajoute des GPU sans déplacer les données, et inversement.'],['Lors de la panne AWS d’octobre 2025, qu’est-ce qui a déclenché la cascade ?',['Un incendie','Un enregistrement DNS vide pour le point d’accès de DynamoDB','Un rançongiciel'],1,'Une race condition dans l’automatisation DNS a vidé l’enregistrement.'],['Qu’est-ce qu’une frontière de confiance ?',['La limite entre deux zones de sécurité différentes','Le pare-feu d’un poste','La date d’expiration d’un certificat'],0,'Chaque flux qui la traverse doit être authentifié et contrôlé.']]},
+{id:3,t:'Arbitrer l’hébergement et les services',comp:'C2.3',crit:3,ico:'cloud',q:'Cloud, on-premise ou hybride ? IaaS, PaaS ou serverless ? Et pourquoi ?',
+ess:['Trois modèles d’hébergement : le cloud public (élasticité, paiement à l’usage), l’on-premise (maîtrise totale, investissement initial, équipes nécessaires), l’hybride (chaque charge là où elle est la plus pertinente).','Trois niveaux de service : IaaS (on gère les machines), PaaS (on gère l’application, le fournisseur gère la plateforme), serverless (on ne gère que le code ou le modèle, facturé à l’appel).','L’arbitrage se fait sur une grille explicite : performance, coût sur 3 ans, souveraineté et réglementation, compétences disponibles, réversibilité.','Chaque décision importante s’écrit dans un ADR (Architecture Decision Record) : contexte, options étudiées, décision, conséquences.'],
+adv:['Héberger en France ne suffit pas toujours : un fournisseur soumis à un droit étranger à portée extraterritoriale peut être contraint de communiquer des données. La qualification SecNumCloud de l’ANSSI vise à protéger les données sensibles contre ce risque ; la liste des offres qualifiées est publiée par l’ANSSI.','Le RGPD s’applique dès qu’il y a des données personnelles : un hébergeur traite en général les données de ses clients en tant que sous-traitant, avec un contrat qui le précise. L’AI Act distingue lui aussi des rôles (fournisseur, déployeur…) : une plateforme qui sert des modèles ouverts à ses clients doit dire lequel elle joue et ce qu’il implique.','Le coût se compare dans la durée : un GPU loué à l’heure l’emporte pour un besoin ponctuel, un serveur acheté peut l’emporter pour un usage permanent. On calcule le point de bascule.'],
+cas:'ovh',
+atelier:'Remplir la matrice d’arbitrage pour 4 composants de Calcéa IA (passerelle d’API, stockage des clients, file des entraînements, supervision) : tout dans le datacenter, ou certaines briques chez un tiers ? Rédiger 2 ADR. Débat : une équipe défend « tout construire soi-même », l’autre « s’appuyer sur des briques existantes ».',
+certs:['cnil'],
+ret:['Cloud, on-premise, hybride : chaque charge à sa place.','IaaS, PaaS, serverless : plus on monte, moins on gère, moins on maîtrise.','Souveraineté : lieu d’hébergement et droit applicable au fournisseur.','Une décision = un ADR.'],
+quiz:[['Que gère l’entreprise en PaaS ?',['Les serveurs physiques','Son application et ses données','Rien du tout'],1,'Le fournisseur gère le système et la plateforme d’exécution.'],['Un hébergement en France garantit-il à lui seul la souveraineté ?',['Oui, toujours','Non, le droit applicable au fournisseur compte aussi','Seulement le week-end'],1,'Un droit étranger extraterritorial peut s’appliquer à un fournisseur hébergeant en France.'],['Que contient un ADR ?',['Le contexte, les options, la décision et ses conséquences','La liste des mots de passe','Le planning des congés'],0,'Il garde la trace du pourquoi d’une décision.'],['Quelle leçon tirer de l’incendie OVHcloud de 2021 ?',['Le cloud est dangereux','Les sauvegardes doivent être sur un autre site et testées','Il faut éviter les datacenters'],1,'Certaines sauvegardes stockées sur le même site ont été perdues.']]},
+{id:4,t:'Industrialiser avec l’Infrastructure as Code',comp:'C2.4',crit:4,ico:'code',q:'Comment reconstruire toute l’infrastructure, à l’identique, en une commande ?',
+ess:['L’Infrastructure as Code décrit l’infrastructure dans des fichiers versionnés. Terraform compare cette description à l’état réel et n’applique que les différences.','Le cycle de base : terraform init, plan (ce qui va changer), apply (appliquer), destroy (tout supprimer). Le plan se relit avant chaque apply.','Idempotence : relancer le même code sur une infrastructure déjà à jour ne change rien. C’est ce qui rend l’infrastructure reproductible.','Le fichier d’état (state) relie le code aux ressources réelles. Il se stocke dans un backend distant, verrouillé et chiffré, jamais dans Git.'],
+adv:['Les modules regroupent des ressources réutilisables (réseau, stockage, cluster). Les environnements (dev, prod) appellent les mêmes modules avec des variables différentes.','Le versioning passe par Git : branches, revues de code, tags de version des modules, versions des providers verrouillées.','Le drift est l’écart entre le code et la réalité, par exemple une modification faite à la main dans la console. Un plan régulier le détecte.'],
+cas:'msft',
+code:['module','env','repo'],
+atelier:'Écrire le module « espace client » (namespace, quotas, réseau fermé), créer deux clients fictifs, appliquer deux fois pour constater l’idempotence, modifier une ressource à la main pour provoquer un drift, puis tout détruire et reconstruire.',
+certs:['tfdoc','tfa'],
+ret:['L’infrastructure est un code versionné, relu et testé.','Plan avant apply, toujours.','Idempotent = reproductible.','L’état se garde à distance, chiffré, jamais dans Git.'],
+quiz:[['Que fait terraform plan ?',['Il applique les changements','Il montre ce qui va changer, sans rien modifier','Il supprime tout'],1,'C’est l’étape de relecture avant apply.'],['Que signifie « idempotent » ?',['Relancer le code ne change rien si tout est à jour','Le code ne s’exécute qu’une fois','Le code est chiffré'],0,'C’est la base de la reproductibilité.'],['Où stocker le fichier d’état Terraform ?',['Dans le dépôt Git','Dans un backend distant, verrouillé et chiffré','Sur une clé USB'],1,'Il peut contenir des informations sensibles et doit être partagé sans conflit.'],['Qu’est-ce qu’un drift ?',['Un écart entre le code et l’infrastructure réelle','Un type de GPU','Une erreur de syntaxe'],0,'Souvent dû à une modification manuelle.']]},
+{id:5,t:'Automatiser et valider le déploiement',comp:'C2.4',crit:4,ico:'flow',q:'Comment empêcher qu’une erreur de configuration arrive en production ?',
+ess:['Une chaîne d’intégration continue (CI) vérifie chaque modification avant fusion : formatage, validation, linter (tflint), scan de sécurité de la configuration (par exemple Checkov), puis plan.','Le déploiement continu (CD) applique le plan validé, d’abord en dev, puis en prod après approbation.','GitOps : l’état souhaité est dans Git, et un agent dans le cluster (Argo CD ou Flux) aligne en continu la réalité sur le dépôt.','On déploie progressivement : un petit pourcentage d’abord, on observe, on élargit. Le retour arrière est prévu et testé.'],
+adv:['Les tests d’infrastructure vérifient le résultat : aucun stockage public, aucun port ouvert sans raison, le GPU bien visible dans le conteneur.','Les identifiants de la CI sont temporaires (fédération d’identité OIDC entre GitHub Actions et le cloud) plutôt que des clés stockées.','Toute modification passe par une demande de fusion relue : c’est aussi la traçabilité exigée en production.'],
+cas:'crowd',
+code:['ci'],
+atelier:'Mettre en place le pipeline GitHub Actions du projet, puis faire échouer volontairement chaque étape : fichier mal formaté, erreur de validation, stockage public détecté par le scan.',
+certs:['lfs162','lfs169'],
+ret:['Chaque modification passe par la CI avant fusion.','Format, validation, linter, scan de sécurité, plan.','Déploiement progressif et retour arrière testé.','Identifiants temporaires plutôt que clés stockées.'],
+quiz:[['Quel outil vérifie les règles de sécurité d’une configuration Terraform ?',['tflint seul','Un scanner comme Checkov','terraform fmt'],1,'fmt formate, validate vérifie la syntaxe, le scanner cherche les mauvaises pratiques de sécurité.'],['Qu’est-ce que GitOps ?',['Git sert de source de vérité, un agent aligne le cluster sur le dépôt','Un hébergeur Git','Une méthode de sauvegarde'],0,'Argo CD et Flux sont des agents GitOps.'],['Que montre le cas CrowdStrike ?',['Qu’il faut valider et déployer progressivement','Que Windows est fragile','Que les mises à jour sont inutiles'],0,'Un validateur défaillant et un déploiement mondial immédiat ont amplifié l’erreur.'],['Pourquoi préférer des identifiants temporaires pour la CI ?',['Ils expirent et ne traînent pas dans les secrets du dépôt','Ils sont plus rapides','Ils sont obligatoires'],0,'Une clé stockée peut fuiter et rester valide longtemps.']]},
+{id:6,t:'Structurer le stockage et l’exécution',comp:'C2.5',crit:5,ico:'stock',q:'Où vivent les données et où tournent les modèles, pour l’entraînement comme pour l’inférence ?',
+ess:['Le data lake stocke les données brutes et préparées sur du stockage objet, organisé en zones (brut, nettoyé, prêt à l’emploi) et dans des formats en colonnes comme Parquet.','Si l’offre propose la recherche dans les documents des clients (RAG), une base vectorielle stocke leurs représentations numériques (embeddings), avec une collection par client. Sa taille se calcule : nombre de vecteurs × dimension × octets.','L’orchestration de conteneurs (Kubernetes) fait tourner les services : chaque charge déclare ses besoins et ses limites (CPU, mémoire, GPU), dans un espace isolé.','Entraînement et inférence ne partagent pas les mêmes ressources : un pool GPU temporaire pour les entraînements planifiés, des nœuds dédiés et stables pour l’inférence.'],
+adv:['Le registre de modèles versionne chaque modèle avec ses données d’entraînement, ses métriques et son statut (test, production). Il fait le lien entre entraînement et inférence.','Dans Kubernetes, les GPU sont exposés par un plugin de périphérique ; on les réserve à certaines charges avec des étiquettes et des taints.','Le goulot d’étranglement est souvent la lecture des données : un GPU qui attend son stockage coûte cher pour rien.'],
+demo:'Démonstration : une requête d’un client suivie de bout en bout, avec le temps de chaque étape (passerelle, authentification, serveur de modèle, génération du premier mot).',
+atelier:'Sur le cluster de laboratoire, déployer par le code un stockage objet compatible S3 avec un espace par client, un serveur de petit modèle en CPU et une file pour les travaux de fine-tuning, avec requêtes et limites de ressources.',
+certs:['lfs158'],
+ret:['Data lake : stockage objet, zones, formats en colonnes.','Base vectorielle : vecteurs × dimension × octets.','Chaque conteneur déclare ses besoins et ses limites.','Entraînement et inférence sur des ressources séparées.'],
+quiz:[['Pourquoi stocker les données préparées en Parquet ?',['C’est un format en colonnes, compressé et rapide à lire','C’est obligatoire','C’est un format d’image'],0,'Il réduit le volume et accélère les lectures analytiques.'],['Que stocke une base vectorielle ?',['Des images de vecteurs','Les embeddings des documents pour la recherche sémantique','Les mots de passe'],1,'Le service y cherche les passages les plus proches de la question, dans la collection du bon client.'],['Pourquoi séparer entraînement et inférence ?',['Pour qu’un entraînement ne dégrade pas le service en direct','Pour payer plus','Ce n’est pas utile'],0,'L’inférence a besoin de ressources stables.'],['À quoi sert un registre de modèles ?',['À versionner les modèles et suivre leur statut','À stocker les factures','À héberger le site web'],0,'Il trace quel modèle tourne en production et d’où il vient.']]},
+{id:7,t:'Garantir disponibilité et résilience',comp:'C2.6',crit:6,ico:'pulse',q:'Que se passe-t-il quand la charge double, ou quand une machine, une zone ou un site tombe ?',
+ess:['Scalabilité horizontale : ajouter des instances, automatiquement selon la charge (autoscaling). Verticale : agrandir une instance. Les services sans état passent à l’échelle horizontalement.','Failover : basculer automatiquement vers une ressource de secours (autre nœud, autre zone, autre site) quand la principale tombe.','Deux objectifs cadrent la continuité : le RTO (durée maximale d’interruption acceptable) et le RPO (perte de données maximale acceptable).','Une sauvegarde qui n’a jamais été restaurée n’est pas une sauvegarde : on teste la restauration régulièrement, sur un autre site.'],
+adv:['Pour l’entraînement, la résilience passe par des points de reprise (checkpoints) réguliers : une panne fait perdre quelques minutes de calcul, pas des jours.','Pour l’inférence d’un modèle, l’autoscaling doit tenir compte du temps de chargement du modèle en mémoire GPU, qui peut prendre plusieurs minutes : on garde une capacité minimale et on anticipe les pics connus.','Les scénarios de panne s’écrivent dans un plan de reprise et se testent : exercice planifié, ou injection de pannes en environnement de test.'],
+cas:'llama',
+atelier:'Écrire 5 scénarios de panne pour Calcéa (un serveur GPU, une salle, la passerelle d’API, un travail de fine-tuning, le site entier) avec RTO et RPO, configurer l’autoscaling du serveur de modèles, puis le vérifier par un test de montée en charge.',
+certs:['gcp'],
+ret:['Horizontal pour les services sans état.','Failover automatique, testé.','RTO et RPO fixés par le métier, pas par la technique.','Une sauvegarde non restaurée n’existe pas.'],
+quiz:[['Que mesure le RPO ?',['La durée maximale d’interruption','La perte de données maximale acceptable','Le coût d’une panne'],1,'Le RTO mesure la durée d’interruption.'],['Pourquoi des checkpoints pendant un entraînement ?',['Pour reprendre après une panne sans tout recommencer','Pour accélérer le GPU','Pour réduire la taille du modèle'],0,'Meta a gardé plus de 90 % de temps utile sur Llama 3 malgré une panne toutes les 3 heures.'],['Quelle difficulté propre à l’autoscaling d’un modèle de langage ?',['Le temps de chargement du modèle en mémoire GPU','Le prix des câbles','La couleur des tableaux de bord'],0,'Une nouvelle instance n’est pas utile tout de suite.'],['Quel type de service passe facilement à l’échelle horizontalement ?',['Un service sans état','Une base de données unique','Un fichier Excel partagé'],0,'Sans état, n’importe quelle instance peut répondre.']]},
+{id:8,t:'Sécuriser par conception',comp:'C2.7',crit:7,ico:'lock',q:'Qui a le droit de faire quoi, et comment protéger données, modèles et secrets ?',
+ess:['Gestion des identités : chaque personne et chaque service a une identité propre et seulement les droits nécessaires (moindre privilège). Les rôles (RBAC) regroupent les droits.','Segmentation réseau : les composants sont dans des sous-réseaux séparés, rien n’est exposé à Internet sans raison, les flux autorisés sont listés un par un.','Chiffrement au repos (disques, stockage objet, sauvegardes) et en transit (TLS). Les clés sont gérées dans un service dédié.','Les secrets (mots de passe, jetons, clés) vivent dans un coffre, jamais dans le code, et sont renouvelés régulièrement.'],
+adv:['Une IA ajoute ses propres risques : injection de prompt, empoisonnement des données d’entraînement, vol du modèle, fuite de données par les réponses. L’ANSSI a publié des recommandations de sécurité pour les systèmes d’IA générative.','Les journaux d’accès sont centralisés et conservés : ils prouvent qui a fait quoi.','La chaîne d’approvisionnement compte : images de conteneurs scannées et signées, modèles téléchargés depuis des sources vérifiées.'],
+cas:'deepseek',
+atelier:'Construire la matrice des rôles (équipe Calcéa, administrateur client, utilisateur client), isoler deux clients avec des politiques réseau « tout refuser par défaut », tenter de lire les données de l’un depuis l’autre, et déplacer tous les secrets dans un coffre.',
+certs:['msnet'],
+ret:['Moindre privilège, pour les personnes comme pour les services.','Rien d’exposé sans raison ; flux listés.','Chiffré au repos et en transit.','Aucun secret dans le code ni dans les journaux.'],
+quiz:[['Que signifie le moindre privilège ?',['Donner tous les droits aux administrateurs','Donner seulement les droits nécessaires à chaque identité','Supprimer tous les comptes'],1,'Il limite les dégâts en cas de compromission.'],['Où stocker la clé d’API du modèle ?',['Dans le code','Dans un coffre de secrets','Dans le README'],1,'Le cas Microsoft montre ce que coûte une clé ou un lien exposé.'],['Qu’avait oublié DeepSeek sur sa base ClickHouse ?',['La sauvegarde','L’authentification et la fermeture réseau','Le chiffrement des écrans'],1,'Elle était accessible sur Internet sans authentification.'],['Qu’est-ce qu’une injection de prompt ?',['Un texte qui détourne les instructions du modèle','Un vaccin','Une mise à jour du GPU'],0,'C’est un risque propre aux systèmes à base de modèles de langage.']]},
+{id:9,t:'Piloter coûts, énergie et performance',comp:'C2.8',crit:8,ico:'leaf',q:'Combien coûte la plateforme, combien consomme-t-elle, et comment le savoir en continu ?',
+ess:['FinOps : rendre les coûts visibles (étiquettes par client, par service et par environnement), les attribuer, puis les optimiser : bonne taille des machines, arrêt hors usage, fine-tunings interrompus au profit de l’API quand le pic l’exige, engagements pour ce qui tourne en permanence.','GreenOps : réduire l’énergie et l’empreinte carbone. Le plus petit modèle qui atteint le niveau requis, la quantification, l’extinction des ressources inutiles, le choix d’une région où l’électricité est peu carbonée.','Monitoring : métriques techniques (utilisation GPU, latence p95, erreurs), métriques métier (questions traitées, alertes de maintenance confirmées) et budgets avec alertes.','Un indicateur sans seuil ni responsable ne sert à rien : chaque tableau de bord dit qui agit, et quand.'],
+adv:['La Green Software Foundation propose une mesure, le SCI (Software Carbon Intensity), qui rapporte les émissions à une unité fonctionnelle, par exemple une requête.','Le coût unitaire est le meilleur indicateur de pilotage : coût d’une heure de GPU, d’un million de tokens, d’un travail de fine-tuning. Pour un fournisseur, il fixe le prix plancher de l’offre.','Outils courants : Prometheus et Grafana pour les métriques, un exporteur de métriques GPU, les outils de coût du fournisseur ou OpenCost pour Kubernetes.'],
+demo:'Démonstration : le tableau de bord du cluster de laboratoire, puis le calcul en direct de l’énergie consommée par million de tokens avec le calculateur.',
+atelier:'Calculer le coût de revient d’une heure de GPU et d’un million de tokens pour Calcéa (amortissement des serveurs, énergie avec le PUE, exploitation) à 40 %, 60 % et 80 % d’occupation, définir 8 indicateurs avec seuil et responsable, en brancher 3 sur le tableau de bord.',
+certs:['finops','gsf'],
+ret:['Pas de coût sans étiquette, pas de facture sans mesure.','Le plus petit modèle suffisant, éteint quand il ne sert pas.','Coût et énergie par unité utile.','Un indicateur = un seuil + un responsable.'],
+quiz:[['À quoi servent les étiquettes (tags) sur les ressources ?',['À attribuer les coûts par client, par service et par environnement','À décorer la console','À chiffrer les disques'],0,'Sans étiquette, impossible de savoir qui consomme quoi.'],['Au pic de l’API, quelle charge peut être interrompue pour libérer des GPU ?',['L’API en direct','Un fine-tuning avec points de reprise','La base des comptes clients'],1,'Il reprendra au dernier point de reprise : seules quelques minutes de calcul sont perdues.'],['Que mesure le SCI ?',['Les émissions rapportées à une unité utile','Le nombre de serveurs','La satisfaction des utilisateurs'],0,'Par exemple, les grammes de CO2 par requête.'],['Quel est le meilleur indicateur pour comparer deux options ?',['Le coût total brut','Le coût unitaire (par heure de GPU, par million de tokens)','Le nombre de lignes de code'],1,'Il neutralise les différences de volume.']]},
+{id:10,t:'Coordonner, documenter, maintenir',comp:'C2.9',crit:9,ico:'doc',q:'Comment une autre équipe peut-elle reprendre et faire vivre la plateforme ?',
+ess:['Coordination : les interfaces entre composants, et avec les clients, sont des contrats (API décrites en OpenAPI, schémas de données), et une matrice RACI dit qui fait quoi entre Data, Dev et Ops.','Documentation d’exploitation : README de démarrage, schémas, ADR, procédures (runbooks) pour les opérations courantes et les incidents.','Maintenance : mise à jour des images de conteneurs, montées de version des bases et des modèles sans interruption majeure (déploiement progressif, bascule blue/green).','Accessibilité : vrais titres, texte alternatif pour chaque schéma, information jamais portée par la seule couleur, contrastes suffisants, PDF balisé ou version HTML.'],
+adv:['Un runbook se teste : quelqu’un qui ne connaît pas le projet doit pouvoir l’exécuter seul.','Pour un schéma, le texte alternatif décrit l’essentiel (composants et flux principaux) ; une description détaillée peut l’accompagner.','L’oral de 5 minutes ne raconte pas tout : il montre l’architecture, les 3 arbitrages majeurs et la preuve que ça tourne. Les 15 minutes de questions testent la justification.'],
+demo:'Oral blanc chronométré : 5 minutes de présentation, 15 minutes de questions, notées avec la grille officielle.',
+atelier:'Rédiger la matrice RACI (équipes Calcéa et clients) et 2 runbooks (retirer un serveur GPU défaillant sans couper l’API, restaurer l’espace d’un client), faire relire la documentation par un autre groupe avec une liste d’accessibilité, puis oral blanc.',
+certs:['msmon'],
+ret:['Des interfaces écrites comme des contrats.','Un runbook se teste par quelqu’un d’autre.','Mettre à jour sans interrompre.','Une documentation accessible à tous.'],
+quiz:[['Que décrit une matrice RACI ?',['Qui réalise, qui décide, qui est consulté, qui est informé','Le coût de chaque service','Les adresses IP'],0,'Elle évite les zones grises entre Data, Dev et Ops.'],['Qu’est-ce qu’un runbook ?',['Une procédure pas à pas pour une opération ou un incident','Un livre de course à pied','Un type de conteneur'],0,'Il permet d’agir vite et sans improviser.'],['Quelle pratique rend un schéma accessible ?',['Un texte alternatif qui décrit composants et flux','Des couleurs plus vives','Une police plus petite'],0,'L’information ne doit pas dépendre de la seule vue.'],['Que permet un déploiement blue/green ?',['Basculer vers la nouvelle version et revenir vite en arrière','Changer la couleur du site','Doubler le budget'],0,'Deux environnements coexistent pendant la bascule.']]}];
+
+const GRID=[
+{n:1,comp:'C2.1',t:'Définition et dimensionnement de l’infrastructure IA',q:'Le candidat définit-il des spécifications techniques cohérentes avec les besoins IA du projet ?',ind:[
+['1.1','Analyse des besoins de calcul','Les besoins CPU/GPU sont-ils identifiés et justifiés ?','Note de dimensionnement : mémoire GPU de chaque modèle du catalogue (poids, KV cache, marge), nombre de GPU pour tenir le pic, capacité restante pour le fine-tuning.'],
+['1.2','Dimensionnement du stockage','Les besoins de stockage (volumes, typologie, performance) sont-ils évalués ?','Volumes à 1 an et 3 ans : modèles, données et résultats des clients, journaux ; typologie (objet, bloc) ; débit pour charger les modèles.'],
+['1.3','Cohérence technique globale','Le dimensionnement est-il cohérent avec les usages d’entraînement et d’inférence ?','Partage du parc entre inférence et fine-tuning justifié, budget de latence, marges, puissance électrique compatible avec le site.']]},
+{n:2,comp:'C2.2',t:'Conception de l’architecture Data & IA',q:'Le candidat conçoit-il une architecture structurée, adaptée au besoin et industrialisable ?',ind:[
+['2.1','Schéma d’architecture logique','Les composants de l’écosystème IA sont-ils clairement identifiés ?','Schéma logique avec légende : portail, passerelle d’API, file des entraînements, serveurs de modèles, stockage par client, mesure de consommation, supervision ; flux numérotés.'],
+['2.2','Architecture physique','Les choix d’infrastructure sont-ils modélisés et argumentés ?','Schéma physique : salles, réseaux, serveurs CPU et GPU, stockage, site de secours ; chaque choix renvoie à un ADR.'],
+['2.3','Topologies de calcul et stockage','La distribution des ressources est-elle pertinente ?','Pools séparés inférence / fine-tuning, placement des modèles, répartition entre les deux salles.'],
+['2.4','Évolutivité','L’architecture prévoit-elle la montée en charge ?','Services sans état, ajout de serveurs GPU sans refonte, scénario « 200 clients » chiffré.']]},
+{n:3,comp:'C2.3',t:'Arbitrage technologique et choix d’hébergement',q:'Le candidat justifie-t-il ses choix cloud / on-premise / hybride ?',ind:[
+['3.1','Analyse coûts / performance','Les impacts économiques et techniques sont-ils étudiés ?','Matrice d’arbitrage : construire soi-même ou s’appuyer sur des briques tierces, coûts sur 3 ans, performances.'],
+['3.2','Souveraineté des données','Les contraintes réglementaires sont-elles prises en compte ?','Analyse RGPD (Calcéa sous-traitant de ses clients), rôle au sens de l’AI Act, droit applicable à chaque brique tierce, engagement de localisation des données.'],
+['3.3','Pertinence des services','Le choix PaaS / IaaS / serverless est-il argumenté ?','ADR par composant : options comparées, décision, conséquences, réversibilité.']]},
+{n:4,comp:'C2.4',t:'Industrialisation et automatisation de l’infrastructure',q:'Le candidat met-il en œuvre une logique d’Infrastructure as Code ?',ind:[
+['4.1','Reproductibilité et idempotence','L’infrastructure peut-elle être reconstruite à l’identique ? Une exécution répétée garantit-elle un état stable sans erreur ?','Démonstration destroy puis apply, second plan sans changement, backend d’état distant.'],
+['4.2','Modularité et versioning','Le code est-il structuré en modules réutilisables et versionné avec Git ?','Modules appelés par dev et prod, historique Git lisible, demandes de fusion relues, versions des providers verrouillées.'],
+['4.3','Validation et sécurité du code','Le candidat utilise-t-il des outils de vérification avant le déploiement ?','Pipeline CI : format, validation, linter, scan de sécurité, plan ; capture d’un échec bloqué.']]},
+{n:5,comp:'C2.5',t:'Structuration des environnements d’exécution IA',q:'Le candidat organise-t-il correctement les briques nécessaires à l’entraînement et à l’inférence ?',ind:[
+['5.1','Structuration du stockage','Les solutions de stockage (data lake, base vectorielle) sont-elles dimensionnées pour alimenter les modèles sans goulot d’étranglement ?','Stockage objet avec un espace par client, emplacement des modèles, débit de chargement vérifié.'],
+['5.2','Environnements d’exécution','Les paramètres de calcul (CPU/GPU, mémoire) sont-ils définis pour une exécution stable et isolée ?','Requêtes et limites par conteneur, quotas par client, GPU réservés par pool, file d’attente avec priorités, registre de modèles.']]},
+{n:6,comp:'C2.6',t:'Résilience et continuité de service',q:'L’architecture garantit-elle la disponibilité des services IA ?',ind:[
+['6.1','Scalabilité','Les mécanismes de mise à l’échelle (horizontale ou verticale) sont-ils prévus ?','Autoscaling configuré et démontré par un test de charge, capacité minimale justifiée.'],
+['6.2','Failover','Des mécanismes de basculement sont-ils définis ?','Réplicas sur plusieurs zones ou nœuds, bascule démontrée ou simulée.'],
+['6.3','Continuité d’activité','Les scénarios de panne sont-ils anticipés ?','Plan de continuité : scénarios (serveur, salle, site), RTO / RPO, sauvegardes sur le site de secours, restauration testée, points de reprise des fine-tunings.']]},
+{n:7,comp:'C2.7',t:'Sécurité de l’infrastructure',q:'L’architecture protège-t-elle les données et les modèles ?',ind:[
+['7.1','Gestion des identités','Les rôles et identités sont-ils définis (IAM, RBAC) et adaptés au niveau de sécurité ?','Matrice des rôles (équipe, administrateur client, utilisateur client), comptes de service dédiés, moindre privilège visible dans le code.'],
+['7.2','Protection des données','Chiffrement et segmentation sont-ils prévus ?','Isolation entre clients démontrée, chiffrement au repos et en transit, politiques réseau « refus par défaut ».'],
+['7.3','Gestion des secrets','Des mécanismes sécurisés sont-ils définis ?','Coffre de secrets, aucun secret dans Git (scan à l’appui), rotation prévue.']]},
+{n:8,comp:'C2.8',t:'Efficience économique et énergétique',q:'Le candidat prend-il en compte la frugalité et les coûts ?',ind:[
+['8.1','FinOps','Les coûts sont-ils analysés et optimisés ?','Coût de revient d’une heure de GPU et d’un million de tokens, consommation mesurée par client, optimisations chiffrées.'],
+['8.2','GreenOps','La consommation énergétique est-elle considérée ?','Énergie par million de tokens (PUE compris), occupation des GPU, mise en veille des serveurs inutilisés.'],
+['8.3','Monitoring','Des indicateurs de performance sont-ils prévus ?','Tableau de bord : latence p95, occupation GPU, erreurs, consommation par client ; seuils et responsables.']]},
+{n:9,comp:'C2.9',t:'Pilotage technique et documentation',q:'Le candidat démontre-t-il une capacité à piloter l’infrastructure dans la durée ?',ind:[
+['9.1','Coordination technique','Les interfaces entre composants (API, contrats d’interface) et les responsabilités entre services (Data, Dev, Ops) sont-elles formalisées ?','Contrat d’API publié pour les clients, matrice RACI interne.'],
+['9.2','Documentation','La documentation est-elle exploitable et accessible ?','README, ADR, runbooks testés ; titres, textes alternatifs des schémas, contrastes.'],
+['9.3','Maintenabilité','L’architecture prévoit-elle les procédures de mise à jour (patching des conteneurs, montée de version des bases) sans interruption majeure de service ?','Procédure de mise à jour progressive ou blue/green, plan de montée de version des bases et des modèles.']]}];
+
+const PLAN=[['Quiz de rappel',15],['Cours',50],['Cas réel ou démonstration',20],['Atelier',80],['Jalon projet',15]];
+
+/* ================= OUTILS ================= */
+const $=s=>document.querySelector(s);
+const nb=s=>s.replace(/« /g,'«&nbsp;').replace(/ ([»:?!;])/g,'&nbsp;$1');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const views={home:$('#v-home'),page:$('#v-page'),deck:$('#v-deck')};
+const crumb=$('#crumb');
+const st={get(k){try{return localStorage.getItem('archia2:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('archia2:'+k,v)}catch(e){}}};
+const col=s=>COLS[(s.id-1)%COLS.length];
+const sec=(id,t)=>`<h2 class="sec" id="${id}">${t}</h2>`;
+const jalOf=s=>JAL.find(j=>j[3]==s.id);
+const certCard=id=>{const c=CERT[id];return `<div class="cert${c.bonus?' bonus':''}"><b>${c.o}${c.bonus?' · bonus':''}</b><h4>${c.n}</h4><p>${c.cost} · ${c.t}</p><p>Preuve : ${c.p}</p>${c.w?`<p class="warn">${c.w}</p>`:''}<a href="${c.u}">Ouvrir le parcours</a></div>`};
+const codeBlock=id=>`<figure class="code" style="margin:14px 0 0"><button data-copy="${id}">Copier</button><pre><code>${esc(CODES[id])}</code></pre></figure>`;
+const caseHtml=s=>s.cas?`<div class="case"><b>${CASES[s.cas].t}</b><p>${CASES[s.cas].d}</p><p class="les">Leçon : ${CASES[s.cas].l}</p><a href="${CASES[s.cas].u}">Source</a></div>`:`<div class="case"><b>Démonstration</b><p>${s.demo}</p></div>`;
+function go2(h){location.hash=h}
+
+/* ================= ACCUEIL ================= */
+function showHome(){const v=views.home;v.hidden=false;crumb.innerHTML='';
+ v.innerHTML=nb(`<div class="wrap hero"><div><span class="kick">Architecte en Intelligence Artificielle · Bloc 2</span><h1>Concevoir et déployer l’infrastructure de données et de calcul pour l’IA</h1><p>Dix séances de 3 heures et un projet de 30 heures. En classe, on comprend et on pratique. À la maison, on prépare un badge ou une certification gratuite. Sur le projet, on construit pas à pas l’infrastructure d’une entreprise fictive, jusqu’à la soutenance.</p></div>${art('chip','#4fc1c6')}</div>
+ <div class="wrap"><div class="cls">
+ <a class="card" style="--c:#13858a" href="#projet"><span class="sw">Projet</span><span><h3>Sujet de projet</h3><small>Calcéa : un hébergeur français lance son offre d’IA sur ses GPU</small></span></a>
+ <a class="card" style="--c:#3b4fd8" href="#plan"><span class="sw">Plan</span><span><h3>Plan de cours</h3><small>10 séances, compétences C2.1 à C2.9, jalons du projet</small></span></a>
+ <a class="card" style="--c:#d23a1f" href="#grille"><span class="sw">Grille</span><span><h3>Grille d’évaluation</h3><small>9 critères, 27 indicateurs, preuves attendues, notation de 1 à 5</small></span></a>
+ <a class="card" style="--c:#c99a00" href="#dimensionner"><span class="sw">Calcul</span><span><h3>Calculateur de dimensionnement</h3><small>Mémoire GPU, base vectorielle, puissance et énergie du parc</small></span></a>
+ </div>
+ ${sec('fonct','Comment fonctionne chaque séance')}<div class="steps4"><div><b>En classe</b><p>Le cours, un cas réel ou une démonstration, et un atelier sur l’entreprise fictive.</p></div><div><b>À la maison</b><p>Un badge ou une certification gratuite : Microsoft Learn, AWS Skill Builder, Linux Foundation, FinOps Foundation…</p></div><div><b>Sur le projet</b><p>Un jalon à rendre, qui alimente directement les livrables évalués par le jury.</p></div><div><b>Vérifier</b><p>Une fiche à retenir, un quiz, et les indicateurs de la grille travaillés dans la séance.</p></div></div>
+ ${sec('seances','Les dix séances')}<div class="mods">${S.map(s=>`<a class="mcard" style="--c:${col(s)}" href="#s${s.id}"><div class="pic">${art(s.ico,col(s),'')}</div><b>Séance ${s.id} · ${s.comp}</b><h3>${s.t}</h3><p>${s.q}</p></a>`).join('')}</div>
+ <p class="prl" style="margin-top:28px"><a href="#imprimer">Imprimer le cours complet (PDF)</a></p>
+ <p class="legend">Calcéa et toutes ses données sont fictives. Les cas réels sont sourcés.</p></div>`);
+}
+
+/* ================= PROJET ================= */
+function showProject(){const v=views.page;v.hidden=false;v.style.setProperty('--c','#13858a');
+ v.innerHTML=nb(`<div class="wrap">
+ <div class="chead"><div><span class="tag">Projet · 30 heures · seul ou en groupe</span><h1>L’offre ${ENT.nom} IA</h1><p class="q">Concevoir, déployer et défendre la plateforme qui loue des modèles et de la puissance GPU aux clients d’un hébergeur.</p><p class="prl"><a href="#grille" class="go">Voir la grille d’évaluation</a><a href="#dimensionner">Calculateur</a><a href="#imprimer-sujet">Imprimer le sujet (PDF)</a></p><nav class="toc" aria-label="Sommaire du sujet"><a href="#p1">Contexte</a><a href="#p2">Cas d’usage</a><a href="#p3">Exigences</a><a href="#p4">Mission</a><a href="#p5">Livrables</a><a href="#p6">Jalons</a><a href="#p7">Réalisation</a><a href="#p8">Évaluation</a></nav></div>${art('cloud','#13858a')}</div>
+ ${sec('p1','Contexte : '+ENT.nom)}<p class="secp"><b>Le bâtiment est donné.</b> On ne conçoit ni l’électricité ni le refroidissement du datacenter : on conçoit la plateforme qui tourne dedans, en respectant ses limites (puissance, salles, site de secours).</p><div class="scroll"><table class="tbl"><tbody>${ENT.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+ ${sec('p2','Deux services à lancer')}<div class="info">${UC.map((u,i)=>`<div class="box uc" style="--c:${i?'#3b4fd8':'#13858a'}"><span class="pill">${u.k}</span><h3 style="margin-top:8px">${u.t}</h3><ul>${u.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('')}</div>
+ ${sec('p3','Exigences non fonctionnelles')}<div class="scroll"><table class="tbl"><tbody>${NFR.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
+ ${sec('p4','Votre mission')}<ol class="pts" style="max-width:900px">${['Dimensionner la plateforme : calcul CPU et GPU, stockage, réseau, pour le fine-tuning et pour l’inférence, dans la limite du parc et de la puissance du site.','Concevoir l’architecture logique et physique, avec les topologies de calcul et de stockage.','Arbitrer ce qui tourne dans le datacenter et ce qui peut s’appuyer sur des briques tierces (IaaS, PaaS, serverless), en tenant compte de la souveraineté promise aux clients.','Déployer l’infrastructure par le code, avec Terraform, depuis un dépôt GitHub et une chaîne de validation.','Structurer les espaces des clients, le stockage des modèles et des données, la file des entraînements et les serveurs de modèles.','Garantir la résilience, la sécurité, l’efficience économique et énergétique.','Documenter pour qu’une autre équipe puisse exploiter et maintenir la plateforme.'].map(p=>`<li>${p}</li>`).join('')}</ol>
+ ${sec('p5','Livrables')}<div class="info">
+ <div class="box hot"><h3>1. Plan de l’infrastructure</h3><p>Sous PowerPoint, Google Slides ou tout outil de diagramme : schéma logique, schéma physique, topologies de calcul et de stockage, arbitrages.</p></div>
+ <div class="box hot"><h3>2. Code de déploiement</h3><p>Terraform (ou autre langage d’infrastructure), hébergé sur GitHub, avec modules, environnements et pipeline de validation.</p></div>
+ <div class="box hot"><h3>3. Vidéo de l’infrastructure en production</h3><p>Capture d’écran vidéo de l’infrastructure qui tourne : création d’un client par le code, appel à l’API, lancement d’un fine-tuning, tableau de bord.</p></div>
+ <div class="box"><h3>Recommandé : dossier technique</h3><p>Dans le dépôt : note de dimensionnement, ADR, plan de continuité, matrice des rôles, estimation FinOps et GreenOps, runbooks, RACI.</p></div></div>
+ <p class="secp">Structure de dépôt conseillée :</p>${codeBlock('repo')}
+ ${sec('p6','Jalons : 30 heures')}<div class="tl">${JAL.map(j=>`<div class="te"><span class="dt">${j[0]} · ${j[2]} h</span><i></i><div><b>${j[1]}</b><p>${j[4]}</p><small>Après la <a href="#s${j[3]}">séance ${j[3]}</a></small></div></div>`).join('')}</div>
+ ${sec('p7','Deux pistes de réalisation')}<p class="secp">On dimensionne la cible réelle (64 GPU, deux salles, un site de secours), puis on déploie une maquette réduite mais fidèle : un cluster, deux clients isolés, un petit modèle. Les écarts entre la cible et la maquette sont expliqués dans le dossier.</p><div class="info">
+ <div class="box"><h3>Piste A · Maquette dans le cloud</h3><ul><li>Azure for Students : 100 $ de crédits sur 12 mois, sans carte bancaire, avec une adresse étudiante.</li><li>AWS Free Tier : jusqu’à 200 $ de crédits pendant 6 mois pour un nouveau compte ; un moyen de paiement est demandé à l’inscription.</li><li>Les GPU ne sont pas couverts par ces offres de façon fiable : prévoir l’inférence en CPU avec un petit modèle, ou un service d’API, et dimensionner les GPU sur le papier.</li><li>Créer une alerte de budget dès le premier jour et tout détruire en fin de séance.</li></ul></div>
+ <div class="box"><h3>Piste B · Maquette on-premise (au plus près du cas)</h3><ul><li>Un cluster Kubernetes local (kind ou k3d) sur un poste ou un serveur de l’école.</li><li>Un stockage objet compatible S3, une base vectorielle open source, un serveur de petit modèle quantifié en CPU.</li><li>Prometheus et Grafana pour la supervision.</li><li>Terraform avec les providers Kubernetes et Helm : même logique d’Infrastructure as Code qu’en cloud.</li></ul></div></div>
+ ${sec('p8','Modalités d’évaluation')}<div class="info"><div class="box"><h3>20 min</h3><p>Le jury évalue les trois livrables avant l’oral.</p></div><div class="box"><h3>5 min</h3><p>Présentation individuelle : l’architecture, les 3 arbitrages majeurs, la preuve que ça tourne.</p></div><div class="box"><h3>15 min</h3><p>Questions du jury : justifier les choix techniques, économiques et d’architecture.</p></div></div>
+ <p class="secp">Chaque indicateur est noté de 1 (non satisfaisant) à 5 (très satisfaisant). La préparation peut se faire en groupe ; la présentation est individuelle. Conditions adaptées sur demande pour les personnes en situation de handicap.</p>
+ <p class="legend">${ENT.nom} et ses données sont fictives.</p></div>`);
+ crumb.innerHTML=`<a href="#accueil">Accueil</a> › Sujet de projet`;
+}
+
+/* ================= PLAN ================= */
+function showPlan(){const v=views.page;v.hidden=false;v.style.setProperty('--c','#3b4fd8');
+ v.innerHTML=nb(`<div class="wrap">
+ <div class="chead"><div><span class="tag">30 h de cours + 30 h de projet</span><h1>Plan de cours</h1><p>Dix séances de 3 heures, chacune rattachée à une compétence du Bloc 2 et à un jalon du projet. Chaque séance suit le même déroulé.</p><p class="prl"><a href="#s1" class="go">Commencer la séance 1</a><a href="#imprimer">Imprimer le cours (PDF)</a></p></div>${art('flow','#3b4fd8')}</div>
+ ${sec('d1','Déroulé type d’une séance')}<div class="plan">${PLAN.map((p,i)=>`<div class="${i==3?'j':''}" style="flex:${p[1]}">${p[0]}<br>${p[1]} min</div>`).join('')}</div>
+ ${sec('d2','Les séances')}<div class="scroll"><table class="tbl"><thead><tr><th>Séance</th><th>Compétence</th><th>Thème</th><th>Cas réel</th><th>À la maison</th><th>Jalon</th></tr></thead><tbody>${S.map(s=>{const j=jalOf(s);return `<tr><td><a href="#s${s.id}">${s.id}</a></td><td>${s.comp}</td><td>${s.t}</td><td>${s.cas?CASES[s.cas].t:'Démonstration'}</td><td>${s.certs.map(i=>CERT[i].n).join(' ; ')}</td><td>${j?j[0]+' · '+j[1]:'—'}</td></tr>`}).join('')}</tbody></table></div>
+ ${sec('d3','Correspondance avec la grille')}<p class="secp">Chaque critère de la grille est travaillé au moins une fois en séance et une fois sur le projet.</p><div class="scroll"><table class="tbl"><thead><tr><th>Critère</th><th>Compétence</th><th>Séance(s)</th></tr></thead><tbody>${GRID.map(g=>`<tr><td>${g.n} · ${g.t}</td><td>${g.comp}</td><td>${S.filter(s=>s.crit==g.n).map(s=>`<a href="#s${s.id}">Séance ${s.id}</a>`).join(', ')}</td></tr>`).join('')}</tbody></table></div>
+ </div>`);
+ crumb.innerHTML=`<a href="#accueil">Accueil</a> › Plan de cours`;
+}
+
+/* ================= SÉANCE ================= */
+function showSession(s){const v=views.page,c=col(s);v.hidden=false;v.style.setProperty('--c',c);
+ const prev=S[s.id-2],next=S[s.id],j=jalOf(s),g=GRID[s.crit-1];
+ v.innerHTML=nb(`<div class="wrap">
+ <div class="chead"><div><span class="tag">Séance ${s.id} · ${s.comp} · 3 h</span><h1>${s.t}</h1><p class="q">${s.q}</p><p class="prl"><a href="#s${s.id}-p" class="go">Projeter en classe</a>${prev?`<a href="#s${prev.id}">← Séance ${prev.id}</a>`:''}${next?`<a href="#s${next.id}">Séance ${next.id} →</a>`:''}${s.id==1?'<a href="#dimensionner">Calculateur</a>':''}</p><nav class="toc" aria-label="Sommaire de la séance"><a href="#c1">Comprendre</a><a href="#c2">${s.cas?'Cas réel':'Démonstration'}</a><a href="#c3">En classe</a>${s.code?'<a href="#c3b">Code</a>':''}<a href="#c4">À la maison</a><a href="#c5">Retenir</a><a href="#c6">Vérifier</a><a href="#c7">Dans la grille</a></nav></div>${art(s.ico,c)}</div>
+ ${sec('c1','Comprendre')}<div class="txt">${s.ess.map(p=>`<p>${p}</p>`).join('')}<h3 class="lvh">Pour aller plus loin</h3>${s.adv.map(p=>`<p>${p}</p>`).join('')}</div>
+ ${sec('c2',s.cas?'Cas réel':'Démonstration')}${caseHtml(s)}
+ ${sec('c3','En classe')}<div class="plan">${PLAN.map((p,i)=>`<div class="${i==3?'j':''}" style="flex:${p[1]}">${p[0]}<br>${p[1]} min</div>`).join('')}</div><p class="proj1"><b>Atelier :</b> ${s.atelier}</p>
+ ${s.code?sec('c3b','Code de référence')+s.code.map(codeBlock).join(''):''}
+ ${sec('c4','À la maison')}<p class="secp">1. Préparer le badge ou la certification de la séance.</p><div class="certs">${s.certs.map(certCard).join('')}</div>${j?`<p class="proj1"><b>2. Jalon ${j[0]} du projet (${j[2]} h) :</b> ${j[4]}</p>`:''}
+ ${sec('c5','À retenir')}<ul class="ret">${s.ret.map(r=>`<li>${r}</li>`).join('')}</ul>
+ ${sec('c6','Vérifier')}<div class="quiz">${s.quiz.map((q,i)=>`<div class="qq" data-a="${q[2]}"><p><b>${i+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button data-j="${k}">${o}</button>`).join('')}</div><p class="fb" data-e="${esc(q[3])}" aria-live="polite"></p></div>`).join('')}</div>
+ ${sec('c7','Dans la grille du jury')}<div class="crit" style="--c:${c}"><h3>Critère ${g.n} · ${g.t} (${g.comp})</h3><p class="cq">${g.q}</p>${g.ind.map(i=>`<div class="ind" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)"><div><b>${i[0]} · ${i[1]}</b><p class="iq">${i[2]}</p></div><p class="pv"><span>Preuve attendue</span>${i[3]}</p></div>`).join('')}</div>
+ </div>`);
+ crumb.innerHTML=`<a href="#accueil">Accueil</a> › <a href="#plan">Plan</a> › Séance ${s.id}`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qq button');if(!b)return;const q=b.closest('.qq'),ok=+q.dataset.a==+b.dataset.j,fb=q.querySelector('.fb');q.querySelectorAll('button').forEach(x=>x.classList.remove('ok','ko'));b.classList.add(ok?'ok':'ko');fb.textContent=(ok?'Juste. ':'Pas tout à fait. ')+fb.dataset.e});
+document.addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.copy;if(!id)return;const b=e.target;try{navigator.clipboard.writeText(CODES[id]).then(()=>{b.textContent='Copié'},()=>{b.textContent='Copie refusée'})}catch(err){b.textContent='Copie refusée'}});
+
+/* ================= PROJECTION ================= */
+function sessionSlides(s){const c=col(s),sl=[
+ {k:`Séance ${s.id} · ${s.comp}`,h:s.t,lead:s.q,art:s.ico},
+ {k:'Comprendre',h:'L’essentiel',pts:s.ess,art:s.ico},
+ {k:'Comprendre',h:'Pour aller plus loin',pts:s.adv,art:'target'},
+ {k:s.cas?'Cas réel':'Démonstration',h:s.cas?CASES[s.cas].t:'En direct',wide:1,html:s.cas?`<p class="lead">${CASES[s.cas].d}</p><div class="quote" style="margin-top:18px">${CASES[s.cas].l}</div><p class="sub"><a href="${CASES[s.cas].u}">Source</a></p>`:`<p class="lead">${s.demo}</p>`},
+ {k:'Atelier · 80 min',h:'À vous',lead:s.atelier,art:'net'}];
+ if(s.code)s.code.forEach(id=>sl.push({k:'Code de référence',h:id=='ci'?'La chaîne de validation':id=='repo'?'La structure du dépôt':id=='env'?'Un environnement':'Un module',wide:1,html:codeBlock(id)}));
+ const j=jalOf(s);sl.push({k:'À la maison',h:'Badge et jalon',wide:1,html:`<div class="certs">${s.certs.map(certCard).join('')}</div>${j?`<p class="lead">Jalon ${j[0]} : ${j[4]}</p>`:''}`});
+ sl.push({k:'À retenir',h:s.t,pts:s.ret,art:'doc'});return sl}
+const deck=$('#deck');let cur=0,curDeck=null;
+function upd(){if(!curDeck)return;[...deck.children].forEach((x,k)=>x.classList.toggle('on',k==cur));$('#prog').style.width=((cur+1)/curDeck.n*100)+'%';$('#cnt').textContent=`${cur+1} / ${curDeck.n}`}
+function goSlide(n){cur=Math.max(0,Math.min(n,deck.children.length-1));const x=deck.children[cur];if(x)deck.scrollTo({left:x.offsetLeft,behavior:'smooth'});upd()}
+let sto;deck.addEventListener('scroll',()=>{clearTimeout(sto);sto=setTimeout(()=>{cur=Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));upd()},120)});
+$('#prev').onclick=()=>goSlide(cur-1);$('#next').onclick=()=>goSlide(cur+1);
+const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():views.deck.requestFullscreen().catch(()=>{})}catch(e){}};$('#fs').onclick=fs;
+document.addEventListener('keydown',e=>{if(views.deck.hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight'||e.key=='PageDown'){e.preventDefault();goSlide(cur+1)}if(e.key=='ArrowLeft'||e.key=='PageUp'){e.preventDefault();goSlide(cur-1)}if(e.key=='f'||e.key=='F')fs()});
+try{new ResizeObserver(()=>{if(curDeck)deck.scrollLeft=deck.children[cur]?.offsetLeft||0}).observe(deck)}catch(e){}
+function slideHtml(x,c){
+ if(x.wide)return `<div class="in one"><div><span class="k">${x.k}</span><h2>${x.h}</h2>${x.lead?`<p class="lead">${x.lead}</p>`:''}${x.html||''}</div></div>`;
+ return `<div class="in"><div><span class="k">${x.k}</span><h2>${x.h}</h2>${x.lead?`<p class="lead">${x.lead}</p>`:''}${x.pts?`<ul class="pts">${x.pts.map((n,k)=>`<li style="--i:${k}">${n}</li>`).join('')}</ul>`:''}</div>${art(x.art||'chip',c)}</div>`}
+function showDeck(s){const c=col(s),sl=sessionSlides(s);views.deck.hidden=false;views.deck.style.setProperty('--c',c);
+ deck.innerHTML=nb(sl.map((x,k)=>`<section class="slide${x.wide?' one':''}" aria-label="Diapositive ${k+1}">${slideHtml(x,c)}</section>`).join(''));
+ deck.scrollLeft=0;cur=0;curDeck={n:sl.length};upd();
+ crumb.innerHTML=`<a href="#accueil">Accueil</a> › <a href="#s${s.id}">Séance ${s.id}</a> › Projection`}
+
+/* ================= GRILLE ================= */
+let SC={};try{SC=JSON.parse(st.get('grille')||'{}')||{}}catch(e){SC={}}
+const saveSC=()=>st.set('grille',JSON.stringify(SC));
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const fmt=x=>x==null?'—':x.toFixed(1).replace('.',',');
+function gridCalc(){const per=GRID.map(g=>avg(g.ind.map(i=>SC[i[0]]).filter(Boolean)));const all=avg(GRID.flatMap(g=>g.ind.map(i=>SC[i[0]])).filter(Boolean));const n=GRID.flatMap(g=>g.ind).filter(i=>SC[i[0]]).length;return{per,all,n}}
+function gridSummary(){const r=gridCalc();$('#gtot').textContent=`Moyenne : ${fmt(r.all)} / 5 · ${r.n} / 27 notés`;
+ GRID.forEach((g,k)=>{const el=document.getElementById('ga'+g.n);if(el)el.textContent=fmt(r.per[k])});
+ $('#gbars').innerHTML=GRID.map((g,k)=>`<p><span>${g.n} · ${g.t}</span><i><s style="width:${(r.per[k]||0)/5*100}%"></s></i><b>${fmt(r.per[k])}</b></p>`).join('')}
+function showGrid(){const v=views.page;v.hidden=false;v.style.setProperty('--c','#d23a1f');
+ v.innerHTML=nb(`<div class="wrap">
+ <div class="chead"><div><span class="tag">9 critères · 27 indicateurs · notes de 1 à 5</span><h1>Grille d’évaluation</h1><p>Pour le jury, pour un oral blanc ou pour l’autoévaluation. Chaque indicateur indique la preuve que le jury cherchera dans les livrables. Les notes restent dans ce navigateur.</p><p class="prl"><a href="#projet">Sujet de projet</a><a href="#imprimer-grille">Imprimer la grille vierge (PDF)</a></p></div>${art('target','#d23a1f')}</div>
+ <div class="gsum"><input id="gname" aria-label="Nom du candidat ou du groupe" placeholder="Candidat ou groupe" value="${esc(st.get('gname')||'')}"><span class="tot" id="gtot" aria-live="polite"></span><button id="gcopy">Copier la synthèse</button><button id="greset">Effacer les notes</button></div>
+ <div class="gbars" id="gbars"></div>
+ ${GRID.map((g,k)=>`<section class="crit" style="--c:${COLS[k]}" aria-labelledby="gh${g.n}"><span class="avg" id="ga${g.n}" aria-label="Moyenne du critère">—</span><h3 id="gh${g.n}">Critère ${g.n} · ${g.t} (${g.comp})</h3><p class="cq">${g.q}</p>
+ ${g.ind.map(i=>`<div class="ind"><div><b>${i[0]} · ${i[1]}</b><p class="iq">${i[2]}</p></div><p class="pv"><span>Preuve attendue</span>${i[3]}</p><div class="sc" role="group" aria-label="Note de l’indicateur ${i[0]}">${[1,2,3,4,5].map(n=>`<button data-ind="${i[0]}" data-n="${n}" aria-pressed="${SC[i[0]]==n}" aria-label="${n} sur 5">${n}</button>`).join('')}</div></div>`).join('')}</section>`).join('')}
+ <p class="legend">Échelle : 1 non satisfaisant · 2 insuffisant · 3 satisfaisant · 4 bien · 5 très satisfaisant.</p></div>`);
+ gridSummary();
+ $('#gname').addEventListener('input',e=>st.set('gname',e.target.value));
+ $('#greset').onclick=()=>{SC={};saveSC();showGrid()};
+ $('#gcopy').onclick=e=>{const r=gridCalc(),t=`Grille Bloc 2 — ${$('#gname').value||'candidat'}\n`+GRID.map((g,k)=>`Critère ${g.n} (${g.comp}) ${g.t} : ${fmt(r.per[k])}/5 [${g.ind.map(i=>i[0]+'='+(SC[i[0]]||'–')).join(', ')}]`).join('\n')+`\nMoyenne générale : ${fmt(r.all)}/5`;const b=e.target;try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Synthèse copiée'},()=>{b.textContent='Copie refusée'})}catch(err){b.textContent='Copie refusée'}};
+ v.querySelectorAll('.sc button').forEach(b=>b.onclick=()=>{const id=b.dataset.ind,n=+b.dataset.n;SC[id]=SC[id]==n?0:n;if(!SC[id])delete SC[id];saveSC();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',SC[id]==+x.dataset.n));gridSummary()});
+ crumb.innerHTML=`<a href="#accueil">Accueil</a> › Grille d’évaluation`}
+
+/* ================= CALCULATEUR ================= */
+const DEF={p:8,bits:16,ctx:8192,ses:40,kv:128,vram:80,marge:20,docs:60000,chunks:25,dim:1024,vbytes:4,idx:1.5,ngpu:64,w:700,srv:40,pue:1.35,occ:60,tps:2000};
+function calcInputs(){const f=(id,l,v,step,unit,help)=>`<label class="cf"><span>${l}</span><span class="ci"><input type="number" id="k_${id}" value="${v}" step="${step}" min="0" inputmode="decimal"><em>${unit}</em></span>${help?`<small>${help}</small>`:''}</label>`;
+ return `<div class="cgrid">
+ <fieldset><legend>Modèle de langage (inférence)</legend>${f('p','Paramètres',DEF.p,1,'milliards')}<label class="cf"><span>Précision</span><select id="k_bits"><option value="16" selected>16 bits (2 octets)</option><option value="8">8 bits (1 octet)</option><option value="4">4 bits (0,5 octet)</option></select></label>${f('ctx','Contexte par conversation',DEF.ctx,512,'tokens')}${f('ses','Conversations simultanées',DEF.ses,1,'sessions')}${f('kv','KV cache par token',DEF.kv,8,'Kio','≈ 128 Kio pour un modèle de 8 milliards à attention groupée, en 16 bits')}${f('marge','Marge',DEF.marge,5,'%')}<label class="cf"><span>Mémoire d’un GPU</span><select id="k_vram"><option value="24">24 Go</option><option value="48">48 Go</option><option value="80" selected>80 Go</option><option value="141">141 Go</option></select></label></fieldset>
+ <fieldset><legend>Base vectorielle (si l’offre propose le RAG)</legend>${f('docs','Documents',DEF.docs,1000,'docs')}${f('chunks','Morceaux par document',DEF.chunks,1,'chunks')}${f('dim','Dimension des embeddings',DEF.dim,128,'')}${f('vbytes','Octets par valeur',DEF.vbytes,1,'octets','4 en float32, 2 en float16, 1 en quantification 8 bits')}${f('idx','Surcoût de l’index',DEF.idx,0.1,'×','index de recherche et métadonnées')}</fieldset>
+ <fieldset><legend>Puissance et énergie du parc GPU</legend>${f('ngpu','Nombre de GPU',DEF.ngpu,8,'GPU')}${f('w','Puissance maximale d’un GPU',DEF.w,50,'W','voir la fiche technique de la carte')}${f('srv','Surcoût du serveur hors GPU',DEF.srv,5,'%','processeurs, mémoire, réseau, ventilation interne')}${f('pue','PUE du datacenter',DEF.pue,0.05,'','énergie totale du site ÷ énergie informatique')}${f('occ','Occupation moyenne des GPU',DEF.occ,5,'%')}${f('tps','Débit d’un GPU en inférence',DEF.tps,100,'tokens/s','à mesurer en charge sur le modèle réel')}</fieldset>
+ </div>`}
+const g1=x=>x.toLocaleString('fr-FR',{maximumFractionDigits:x<10?1:0});
+function calcRender(){const g=id=>parseFloat(($('#k_'+id)||{}).value)||0;
+ const w=g('p')*g('bits')/8,kv=g('ctx')*g('ses')*g('kv')*1024/1e9,tot=(w+kv)*(1+g('marge')/100),ngpu=Math.max(1,Math.ceil(tot/g('vram')));
+ const vec=g('docs')*g('chunks'),vgb=vec*g('dim')*g('vbytes')*g('idx')/1e9;
+ const itkw=g('ngpu')*g('w')*(1+g('srv')/100)/1000,sitekw=itkw*g('pue'),mwh=sitekw*730*g('occ')/100/1000,whm=g('tps')>0?g('w')*(1+g('srv')/100)*g('pue')/g('tps')*1e6/3600:0;
+ $('#kout').innerHTML=`<div class="ckpi"><div><span>Poids du modèle</span><b>${g1(w)} Go</b></div><div><span>KV cache total</span><b>${g1(kv)} Go</b></div><div><span>Mémoire GPU nécessaire</span><b>${g1(tot)} Go</b></div><div><span>GPU de ${g('vram')} Go</span><b>${ngpu}</b></div></div>
+ <div class="ckpi"><div><span>Vecteurs à indexer</span><b>${g1(vec/1e6)} millions</b></div><div><span>Taille de la base vectorielle</span><b>${g1(vgb)} Go</b></div></div><div class="ckpi"><div><span>Puissance informatique maximale</span><b>${g1(itkw)} kW</b></div><div><span>Puissance totale du site (PUE)</span><b>${g1(sitekw)} kW</b></div><div><span>Énergie par mois à ${g('occ')} %</span><b>${g1(mwh)} MWh</b></div><div><span>Énergie par million de tokens</span><b>${g1(whm)} Wh</b></div></div>
+ <p class="secp">Pour l’entraînement complet d’un modèle de ${g('p')} milliards de paramètres avec Adam en précision mixte, comptez environ ${g1(g('p')*16)} Go de mémoire avant les activations ; une adaptation légère (LoRA) en demande beaucoup moins. ${ngpu>1?'Plusieurs GPU : prévoir la répartition du modèle et la bande passante entre cartes.':''} L’estimation d’énergie suppose les GPU à pleine puissance quand ils sont occupés et ignore la consommation à vide : à affiner avec des mesures réelles.</p>`}
+function showCalc(){const v=views.page;v.hidden=false;v.style.setProperty('--c','#c99a00');
+ v.innerHTML=nb(`<div class="wrap">
+ <div class="chead"><div><span class="tag">Séance 1 · C2.1 · Jalon J1</span><h1>Calculateur de dimensionnement</h1><p>Des ordres de grandeur pour justifier une note de dimensionnement. Les valeurs de départ correspondent à ${ENT.nom}. Chaque hypothèse se vérifie sur la fiche technique du modèle et sur un échantillon de données réel.</p><p class="prl"><a href="#s1">Séance 1</a><a href="#projet">Sujet de projet</a></p></div>${art('gauge','#c99a00')}</div>
+ ${sec('f1','Les formules')}<p class="formula">Mémoire GPU ≈ (paramètres × octets par paramètre + tokens de contexte × sessions × KV cache par token) × (1 + marge)</p><p class="formula" style="margin-top:10px">Base vectorielle ≈ documents × morceaux × dimension × octets × surcoût de l’index</p><p class="formula" style="margin-top:10px">Puissance du site ≈ GPU × puissance d’un GPU × (1 + surcoût serveur) × PUE</p><p class="formula" style="margin-top:10px">Énergie par million de tokens ≈ puissance d’un GPU avec sa part de serveur × PUE ÷ débit en tokens par seconde × 1 000 000 ÷ 3 600 (en Wh)</p>
+ ${sec('f2','Vos hypothèses')}${calcInputs()}<div id="kout" aria-live="polite"></div></div>`);
+ v.querySelectorAll('.cgrid input,.cgrid select').forEach(e=>e.addEventListener('input',calcRender));calcRender();
+ crumb.innerHTML=`<a href="#accueil">Accueil</a> › Calculateur`}
+
+/* ================= IMPRESSION ================= */
+const H2P='https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js';let dlNs=null;
+try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{dlNs=d}).catch(()=>{})}catch(e){}
+function loadH2P(){return window.html2pdf?Promise.resolve():new Promise((ok,ko)=>{const x=document.createElement('script');x.src=H2P;x.onload=ok;x.onerror=ko;document.head.appendChild(x)})}
+async function makePdf(btn){const msg=$('#pmsg'),name=btn.dataset.name;btn.disabled=true;msg.textContent='Préparation du PDF, quelques secondes…';
+ try{await loadH2P();
+  const blob=await html2pdf().set({margin:[12,12,14,12],image:{type:'jpeg',quality:.92},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['li','tr','h2','h4','pre']}}).from($('.pdoc')).outputPdf('blob');
+  if(!dlNs){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg.textContent='PDF téléchargé.';return}
+  await dlNs.save({filename:name+'.pdf',data:blob});msg.textContent='PDF enregistré.'}
+ catch(e){const c=e&&e.code;msg.textContent=c=='declined'?'Téléchargement annulé.':c=='rate_limited'?'Une demande est déjà en cours, réessayez dans un instant.':c=='host_unavailable'?'Cette application ne peut pas enregistrer de fichier : ouvrez la page dans un navigateur.':'Le PDF n’a pas pu être créé. Réessayez.'}
+ finally{btn.disabled=false}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#mkpdf');if(b)makePdf(b)});
+const pSujet=()=>`<article class="pse"><h2>Sujet de projet : l’offre ${ENT.nom} IA</h2><p><b>Le bâtiment est donné :</b> on conçoit la plateforme qui tourne dans le datacenter, pas le datacenter.</p><table class="tbl"><tbody>${ENT.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>${UC.map(u=>`<h4>${u.t}</h4><ul>${u.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`).join('')}<h4>Exigences</h4><table class="tbl"><tbody>${NFR.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table><h4>Livrables</h4><ol><li>Plan de l’infrastructure (PowerPoint, Google Slides ou outil de diagramme).</li><li>Code de déploiement (Terraform ou autre) hébergé sur GitHub.</li><li>Capture vidéo de l’infrastructure en production (cloud ou on-premise) : création d’un client, appel à l’API, fine-tuning, tableau de bord.</li></ol><h4>Jalons (30 h)</h4><table class="tbl"><tbody>${JAL.map(j=>`<tr><td>${j[0]} · ${j[2]} h</td><td><b>${j[1]}</b> (après la séance ${j[3]}) : ${j[4]}</td></tr>`).join('')}</tbody></table><h4>Évaluation</h4><p>Évaluation des livrables par le jury (20 min), présentation individuelle (5 min), questions du jury (15 min). Indicateurs notés de 1 à 5.</p><h4>Structure de dépôt conseillée</h4><pre>${esc(CODES.repo)}</pre></article>`;
+const pGrille=()=>`<article class="pse"><h2>Grille d’évaluation</h2><p>Candidat ou groupe : ______________________________</p>${GRID.map(g=>`<h4>Critère ${g.n} · ${g.t} (${g.comp})</h4><table class="tbl"><thead><tr><th>Indicateur</th><th>Preuve attendue</th><th>Note /5</th></tr></thead><tbody>${g.ind.map(i=>`<tr><td>${i[0]} · ${i[1]}</td><td>${i[3]}</td><td>&nbsp;</td></tr>`).join('')}</tbody></table>`).join('')}</article>`;
+const pSeances=()=>`<article class="pse"><h2>Plan de cours</h2><table class="tbl"><thead><tr><th>Séance</th><th>Compétence</th><th>Thème</th><th>Jalon</th></tr></thead><tbody>${S.map(s=>{const j=jalOf(s);return `<tr><td>${s.id}</td><td>${s.comp}</td><td>${s.t}</td><td>${j?j[0]:'—'}</td></tr>`}).join('')}</tbody></table></article>`+S.map(s=>`<article class="pse"><h2>Séance ${s.id} — ${s.t} (${s.comp})</h2><p><b>${s.q}</b></p><h4>Comprendre</h4>${s.ess.map(p=>`<p>${p}</p>`).join('')}<h4>Pour aller plus loin</h4>${s.adv.map(p=>`<p>${p}</p>`).join('')}<h4>${s.cas?'Cas réel : '+CASES[s.cas].t:'Démonstration'}</h4><p>${s.cas?CASES[s.cas].d+' <b>Leçon :</b> '+CASES[s.cas].l+' '+CASES[s.cas].u:s.demo}</p><h4>Atelier</h4><p>${s.atelier}</p>${s.code?s.code.map(id=>`<pre>${esc(CODES[id])}</pre>`).join(''):''}<h4>À la maison</h4><ul>${s.certs.map(i=>`<li>${CERT[i].n} (${CERT[i].o}) : ${CERT[i].cost}. ${CERT[i].u}</li>`).join('')}</ul><h4>À retenir</h4><ul>${s.ret.map(r=>`<li>${r}</li>`).join('')}</ul><h4>Quiz</h4><ol>${s.quiz.map(q=>`<li>${q[0]} <i>Réponse : ${q[1][q[2]]}.</i></li>`).join('')}</ol></article>`).join('');
+function showPrint(what){document.body.classList.add('pr');const v=views.page;v.hidden=false;v.style.setProperty('--c','#1a3fb0');
+ const T={sujet:['Sujet de projet Bloc 2',pSujet()],grille:['Grille d’évaluation Bloc 2',pGrille()],cours:['Cours Bloc 2 Architecte IA',pSujet()+pSeances()+pGrille()]}[what]||['Cours Bloc 2 Architecte IA',''];
+ v.innerHTML=`<div class="wrap pbar"><button id="mkpdf" data-name="${T[0]}">Télécharger en PDF</button><a href="${what=='grille'?'#grille':what=='sujet'?'#projet':'#accueil'}">Retour</a><p id="pmsg" role="status">Version sans animations, sur fond blanc.</p></div>`+nb(`<div class="wrap pdoc"><h1>${T[0]}</h1><p class="psub">Architecte en Intelligence Artificielle · Bloc 2 : concevoir et déployer l’infrastructure de données et de calcul pour l’IA</p>${T[1]}<p style="color:#555;font-size:12px">${ENT.nom} et ses données sont fictives.</p></div>`);
+ crumb.innerHTML=`<a href="#accueil">Accueil</a> › Version imprimable`}
+
+/* ================= ROUTES ================= */
+function route(){const h=location.hash.slice(1);
+ Object.values(views).forEach(v=>v.hidden=true);document.body.classList.remove('pr');curDeck=null;let m;
+ if(h=='projet')showProject();
+ else if(h=='plan')showPlan();
+ else if(h=='grille')showGrid();
+ else if(h=='dimensionner')showCalc();
+ else if(h=='imprimer')showPrint('cours');
+ else if(m=h.match(/^imprimer-(sujet|grille)$/))showPrint(m[1]);
+ else if(m=h.match(/^s(\d+)(-p)?$/)){const s=S[+m[1]-1];if(s){m[2]?showDeck(s):showSession(s)}else showHome()}
+ else showHome();
+ window.scrollTo(0,0);
+ const t=document.querySelector('#app > section:not([hidden]) h1, #app > section:not([hidden]) h2');document.title=(t?t.textContent+' · ':'')+'Architecte IA · Bloc 2'}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
